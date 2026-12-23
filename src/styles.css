@@ -482,7 +482,7 @@ button:focus-visible {
 .tree-big {
   width: 112px;
   height: 184px;
-  margin: 0 -56px 8px -4px;
+  margin: 0 -56px 8px 0;
 }
 .tree-medium {
   width: 106px;
