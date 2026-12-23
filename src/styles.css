@@ -99,18 +99,27 @@ button:focus-visible {
 
 /* Kitten */
 .kitten {
-  display: block;
+  position: relative;
   flex: none;
   transform-origin: 50% 100%;
   animation: dance 1.03s ease-in-out infinite alternate;
 }
+.kitten img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 6px rgba(8, 16, 30, 0.32));
+}
 .kitten-big {
-  width: 142px;
-  height: 177px;
+  width: 136px;
+  height: 176px;
 }
 .kitten-medium {
-  width: 112px;
-  height: 140px;
+  width: 124px;
+  height: 160px;
 }
 .kitten-small {
   width: 84px;
@@ -121,16 +130,20 @@ button:focus-visible {
   width: 100%;
   min-height: 90px;
 }
-.mouth {
-  transform-origin: 68px 88px;
-  animation: talk 0.18s ease-in-out infinite alternate;
+.kitten .mouth-closed {
+  opacity: 0;
+}
+.kitten .mouth {
+  animation: talk 0.34s linear infinite alternate;
 }
 @keyframes talk {
-  from {
-    transform: scaleY(0.35);
+  0%,
+  45% {
+    opacity: 0;
   }
-  to {
-    transform: scaleY(1);
+  55%,
+  100% {
+    opacity: 1;
   }
 }
 .kitten-spot {
@@ -227,16 +240,49 @@ button:focus-visible {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  margin: 12px 0 10px;
+  margin: 8px 0 10px;
+}
+/* A soft shadow on the ground, so everything stands in the same place */
+.party::before {
+  position: absolute;
+  right: -4%;
+  bottom: -9px;
+  left: -4%;
+  height: 30px;
+  background: radial-gradient(closest-side, rgba(8, 16, 30, 0.42), rgba(8, 16, 30, 0));
+  content: '';
+}
+.party img {
+  position: relative;
+}
+.party .kitten img {
+  position: absolute;
 }
 .cake {
+  position: relative;
   flex: none;
-  width: 118px;
-  height: 101px;
-  margin-left: 4px;
+  width: 120px;
 }
-.flame {
-  animation: blink 0.5s ease-in-out infinite alternate;
+.cake img {
+  display: block;
+  width: 100%;
+}
+.candle {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.fire {
+  transform-origin: 20px 50px;
+  animation: flicker 0.42s ease-in-out infinite alternate;
+}
+@keyframes flicker {
+  from {
+    transform: scale(0.94, 0.92) skewX(-3deg);
+  }
+  to {
+    transform: scale(1.04, 1.06) skewX(3deg);
+  }
 }
 
 /* The world behind every screen */
@@ -434,35 +480,31 @@ button:focus-visible {
   flex: none;
 }
 .tree-big {
-  width: 118px;
-  height: 173px;
-  margin: 0 -70px 6px 0;
+  width: 112px;
+  height: 184px;
+  margin: 0 -56px 8px -4px;
 }
 .tree-medium {
-  width: 92px;
-  height: 135px;
-  margin-right: -26px;
+  width: 106px;
+  height: 174px;
+  margin: 0 -44px 4px 0;
 }
-.presents {
+.party .presents {
   position: absolute;
-  bottom: 0;
-  left: 20px;
-  width: 58px;
-  height: 48px;
-}
-.party .kitten,
-.cake {
-  position: relative;
+  bottom: -4px;
+  left: 4px;
+  z-index: 1;
+  width: 66px;
 }
 .cake-spot {
   position: relative;
 }
-.balloons {
+.party .balloons {
   position: absolute;
-  bottom: 84px;
-  left: 18px;
-  width: 84px;
-  height: 97px;
+  bottom: 88%;
+  left: 50%;
+  width: 86px;
+  margin-left: -36px;
   transform-origin: 50% 100%;
   animation: sway 3s ease-in-out infinite alternate;
 }
@@ -790,29 +832,45 @@ img.media {
 }
 .cake-button {
   width: 78%;
-  max-width: 300px;
+  max-width: calc((100vh - 312px) * 1.07); /* leaves room for the flames */
+  margin-top: 38px;
   padding: 0;
   background: none;
   animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .cake-button .cake {
-  display: block;
   width: 100%;
-  height: auto;
-  margin: 0;
-  overflow: visible;
+  max-width: 320px;
+  margin: 0 auto;
 }
-.cake .flame {
+.flame {
+  position: absolute;
+  bottom: -4px;
+  left: -8px;
+  width: 16px;
+  height: 24px;
+  overflow: visible;
+  transform-origin: 50% 85%;
   transition:
     transform 0.25s ease-in,
     opacity 0.25s;
 }
+.cake-button .flame {
+  bottom: -7px;
+  left: -14px;
+  width: 28px;
+  height: 42px;
+}
 .is-blown-out .flame {
   opacity: 0;
   transform: scale(0.1);
-  animation: none;
 }
 .smoke {
+  position: absolute;
+  bottom: 2px;
+  left: -8px;
+  width: 16px;
+  height: 32px;
   opacity: 0;
 }
 .is-blown-out .smoke {
@@ -820,12 +878,12 @@ img.media {
 }
 @keyframes smoke {
   from {
-    opacity: 0.8;
+    opacity: 0.85;
     transform: none;
   }
   to {
     opacity: 0;
-    transform: translateY(-14px);
+    transform: translateY(-60%);
   }
 }
 
@@ -956,7 +1014,7 @@ input {
   transition: none;
 }
 .lite .bulb,
-.lite .flame,
+.lite .fire,
 .lite img.media {
   animation: none;
 }
@@ -964,6 +1022,9 @@ input {
 .lite .player,
 .lite .bubble,
 .lite .card,
+.lite .kitten img {
+  filter: none;
+}
 .lite .grain {
   background-image: none;
   box-shadow: none;
