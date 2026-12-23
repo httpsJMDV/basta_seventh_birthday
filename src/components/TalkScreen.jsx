@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import * as music from '../lib/music.js';
-import { findVoice, speak } from '../lib/speech.js';
 import useWakeLock from '../lib/useWakeLock.js';
+import { say } from '../lib/voice.js';
 import Garland from './Garland.jsx';
 import Kitten from './Kitten.jsx';
 import PlayerBar from './PlayerBar.jsx';
@@ -13,10 +13,10 @@ const PAUSE_BETWEEN_LINES = 700;
 const getReadingTime = (text) => 1800 + text.length * 75;
 
 /** The kitten says the letter, one part at a time. */
-export default function TalkScreen({ content, onEnd }) {
+export default function TalkScreen({ content, loadMedia, onEnd }) {
+  const { voice } = content; // one sound file for each line
   const lines = [...content.letter, content.from];
   const [index, setIndex] = useState(0);
-  const [voice, setVoice] = useState(undefined); // undefined until we have looked
   const [isTalking, setIsTalking] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const line = lines[index];
@@ -24,13 +24,13 @@ export default function TalkScreen({ content, onEnd }) {
 
   useWakeLock();
 
+  // Get every part of the voice ready. The song plays softly under it.
   useEffect(() => {
-    let isCurrent = true;
-    findVoice().then((found) => isCurrent && setVoice(found));
-    return () => {
-      isCurrent = false;
-    };
-  }, []);
+    if (!voice) return undefined;
+    voice.forEach((path) => loadMedia(path).catch(() => {}));
+    music.setSoft(true);
+    return () => music.setSoft(false);
+  }, [voice, loadMedia]);
 
   const goNext = useCallback(() => {
     if (isLast) onEnd();
@@ -39,30 +39,40 @@ export default function TalkScreen({ content, onEnd }) {
 
   // Say the line, wait a moment, then go to the next one.
   useEffect(() => {
-    if (voice === undefined || isPaused) return undefined;
+    if (isPaused) return undefined;
+    let isCurrent = true;
+    let stop = () => {};
     let timer;
+
     const finish = () => {
       setIsTalking(false);
       timer = setTimeout(goNext, PAUSE_BETWEEN_LINES);
     };
+    const showSilently = () => {
+      if (!isCurrent) return;
+      setIsTalking(true);
+      timer = setTimeout(finish, getReadingTime(line));
+    };
 
-    setIsTalking(true);
-    let stop = () => {};
-    if (voice) stop = speak(line, voice, finish);
-    else timer = setTimeout(finish, getReadingTime(line));
+    if (voice) {
+      loadMedia(voice[index])
+        .then((address) => {
+          if (!isCurrent) return;
+          setIsTalking(true);
+          stop = say(address, finish, showSilently);
+        })
+        .catch(showSilently);
+    } else {
+      showSilently();
+    }
 
     return () => {
+      isCurrent = false;
       stop();
       clearTimeout(timer);
       setIsTalking(false);
     };
-  }, [line, voice, isPaused, goNext]);
-
-  // The song plays softly under the voice.
-  useEffect(() => {
-    music.setSoft(Boolean(voice));
-    return () => music.setSoft(false);
-  }, [voice]);
+  }, [line, index, voice, isPaused, loadMedia, goNext]);
 
   useEffect(() => {
     if (isPaused) music.pause();

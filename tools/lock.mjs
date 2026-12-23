@@ -59,6 +59,9 @@ async function lockSlide(slide, index) {
 }
 
 content.song = await lockFile(content.song, 'data/song.bin');
+content.voice = await Promise.all(
+  content.voice.map((path, i) => lockFile(path, `data/voice-${i + 1}.bin`))
+);
 content.slides = await Promise.all(content.slides.map(lockSlide));
 await writeLocked('data/content.bin', Buffer.from(JSON.stringify(content)));
 
