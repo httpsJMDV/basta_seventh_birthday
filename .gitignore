@@ -1,0 +1,10 @@
+# Private: these never go to GitHub. Only the locked copy in docs/ does.
+photos/
+media/
+private/
+old-version/
+PASSWORD.txt
+
+node_modules/
+public/data/
+public/closes-at.txt
