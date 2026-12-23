@@ -5,10 +5,10 @@
 }
 body {
   margin: 0;
-  background: #1d1a4b;
-  color: #231f2b;
+  background: #14243a;
+  color: #2a2620;
   font:
-    500 18px/1.4 Fredoka,
+    400 20px/1.35 'Patrick Hand',
     'Trebuchet MS',
     sans-serif;
 }
@@ -17,19 +17,20 @@ p {
 }
 h1,
 h2 {
+  font-family: 'Caveat Brush', 'Patrick Hand', cursive;
   max-width: 100%;
   margin: 0;
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1;
   word-wrap: break-word;
 }
 h1 {
-  font-size: 54px;
-  text-shadow: 0 4px 0 rgba(26, 16, 62, 0.28);
-  letter-spacing: -0.5px;
+  font-size: 68px;
+  line-height: 0.88;
+  text-shadow: 0 3px 0 rgba(8, 16, 30, 0.35);
 }
 h2 {
-  font-size: 36px;
+  font-size: 48px;
 }
 button {
   border: 0;
@@ -55,14 +56,15 @@ button:focus-visible {
   bottom: 0;
   left: 0;
   overflow-y: auto;
-  padding-top: 34px;
+  padding-top: 42px;
+  overflow-x: hidden;
   color: #fff;
 }
 .morning-text {
-  color: #2b2350;
+  color: #1d3145;
 }
 .morning-text .greeting {
-  color: #c8283a;
+  color: #b93a2c;
 }
 .center {
   position: relative;
@@ -77,16 +79,19 @@ button:focus-visible {
   text-align: center;
 }
 .wide {
-  background: #c8283a;
-  box-shadow:
-    inset 0 -5px 0 rgba(90, 10, 30, 0.28),
-    0 10px 26px rgba(20, 12, 46, 0.35);
   width: 100%;
-  min-height: 62px;
+  min-height: 60px;
   margin-top: 18px;
-  border-radius: 31px;
-  font-size: 26px;
-  font-weight: 600;
+  border-radius: 12px;
+  background: #b93a2c;
+  box-shadow: 0 5px 0 #7c2218;
+  color: #fff6e2;
+  font-family: 'Caveat Brush', 'Patrick Hand', cursive;
+  font-size: 32px;
+}
+.wide:active {
+  box-shadow: 0 2px 0 #7c2218;
+  transform: translateY(3px);
 }
 .wide:disabled {
   opacity: 0.6;
@@ -150,12 +155,28 @@ button:focus-visible {
   top: 0;
   right: 0;
   left: 0;
+  height: 60px;
+}
+.garland svg {
   display: block;
-  flex: none;
-  width: 100%;
-  max-width: 420px;
-  height: 34px;
-  margin: 0 auto;
+}
+.wire {
+  fill: none;
+  stroke: #0e2618;
+  stroke-width: 3;
+}
+.wire-twist {
+  fill: none;
+  stroke: #4a7a59;
+  stroke-width: 1.4;
+  stroke-dasharray: 3 3.5;
+}
+.shine {
+  fill: none;
+  stroke: #fff;
+  stroke-linecap: round;
+  stroke-opacity: 0.75;
+  stroke-width: 1.3;
 }
 .bulb {
   animation: blink 1.6s ease-in-out infinite alternate;
@@ -173,9 +194,9 @@ button:focus-visible {
 }
 .parol {
   position: absolute;
-  top: 18px;
-  width: 58px;
-  height: 94px;
+  top: 13px;
+  width: 50px;
+  height: 106px;
   transform-origin: 50% 0;
   animation: sway 2.6s ease-in-out infinite alternate;
 }
@@ -195,9 +216,11 @@ button:focus-visible {
 }
 .greeting {
   margin-top: 6px;
-  color: #ffd95a;
-  font-size: 23px;
-  font-weight: 600;
+  color: #f2c566;
+  font-family: 'Caveat Brush', 'Patrick Hand', cursive;
+  font-size: 30px;
+  line-height: 1.1;
+  font-weight: 400;
 }
 .party {
   position: relative;
@@ -234,16 +257,16 @@ button:focus-visible {
   transition: opacity 3s ease-in-out;
 }
 .light-dusk {
-  background: linear-gradient(#2c2560 0%, #5d3580 30%, #b9507f 52%, #f58f6c 68%, #ffc27d 82%);
+  background: linear-gradient(#1f3a57 0%, #41637a 34%, #a9a28c 58%, #e3b27b 72%, #eec48e 84%);
 }
 .light-evening {
-  background: linear-gradient(#17174a 0%, #332c7a 38%, #6a4699 62%, #b0659f 80%);
+  background: linear-gradient(#13263e 0%, #24435f 45%, #587485 72%, #9c9c8c 86%);
 }
 .light-night {
-  background: linear-gradient(#0b0d30 0%, #1a1f57 45%, #343c86 75%, #4b4f9b 90%);
+  background: linear-gradient(#0a1524 0%, #14283f 50%, #28435c 86%);
 }
 .light-morning {
-  background: linear-gradient(#7cc3ee 0%, #b9e2f4 34%, #ffeccb 60%, #ffcf9f 78%);
+  background: linear-gradient(#9cc4d2 0%, #cfdfd6 38%, #f4e4c0 62%, #f0c88f 82%);
 }
 .is-dusk .light-dusk,
 .is-evening .light-evening,
@@ -323,6 +346,17 @@ button:focus-visible {
   width: 100%;
   height: 72.3vw;
   max-height: 46%;
+  overflow: visible;
+}
+/* A little paper grain, so the sky and land look printed */
+.grain {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: url('./assets/grain.png');
+  opacity: 0.6;
 }
 .land {
   transition: color 3s ease-in-out;
@@ -341,40 +375,40 @@ button:focus-visible {
   fill: #ffd76a;
 }
 .is-dusk .land-far {
-  color: #8d4382;
+  color: #718591;
 }
 .is-dusk .land-middle {
-  color: #542c6b;
+  color: #3f5c64;
 }
 .is-dusk .land-near {
-  color: #2c1c4c;
+  color: #213c3e;
 }
 .is-evening .land-far {
-  color: #4a3a87;
+  color: #48627a;
 }
 .is-evening .land-middle {
-  color: #2d2560;
+  color: #29425a;
 }
 .is-evening .land-near {
-  color: #19163f;
+  color: #172b3c;
 }
 .is-night .land-far {
-  color: #2a2f70;
+  color: #2c445e;
 }
 .is-night .land-middle {
-  color: #1a1d4e;
+  color: #1a2f45;
 }
 .is-night .land-near {
-  color: #0e1033;
+  color: #0f1d2d;
 }
 .is-morning .land-far {
-  color: #9bd0b8;
+  color: #a3bcb6;
 }
 .is-morning .land-middle {
-  color: #56ab8c;
+  color: #6a9686;
 }
 .is-morning .land-near {
-  color: #2b7d66;
+  color: #33614f;
 }
 .flake {
   position: absolute;
@@ -393,20 +427,6 @@ button:focus-visible {
   }
   to {
     transform: translate(-6px, 104vh);
-  }
-}
-.star {
-  position: absolute;
-  width: 18px;
-  height: 18px;
-  animation: twinkle 1.4s ease-in-out infinite alternate;
-}
-@keyframes twinkle {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(0.45);
   }
 }
 .tree {
@@ -464,9 +484,33 @@ button:focus-visible {
 .frame {
   position: relative;
   padding: 10px;
-  border-radius: 28px;
-  background: #fff;
-  box-shadow: 0 16px 40px rgba(14, 8, 40, 0.42);
+  border-radius: 3px;
+  background: #fbf7ec;
+  box-shadow:
+    0 1px 2px rgba(8, 16, 30, 0.4),
+    0 10px 22px rgba(8, 16, 30, 0.35);
+}
+/* A strip of paper tape holds each photo */
+.frame::before {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  z-index: 1;
+  width: 84px;
+  height: 24px;
+  margin-left: -42px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(185, 58, 44, 0.88) 0,
+    rgba(185, 58, 44, 0.88) 8px,
+    rgba(244, 228, 196, 0.92) 8px,
+    rgba(244, 228, 196, 0.92) 12px
+  );
+  content: '';
+  transform: rotate(-3deg);
+}
+.tilt-right::before {
+  transform: rotate(4deg);
 }
 .tilt-left {
   transform: rotate(-1.2deg);
@@ -476,7 +520,7 @@ button:focus-visible {
 }
 .picture {
   overflow: hidden;
-  border-radius: 20px;
+  border-radius: 1px;
   background: #111;
 }
 .media,
@@ -637,25 +681,26 @@ img.media {
 }
 .caption {
   position: relative;
-  text-shadow: 0 2px 10px rgba(14, 8, 40, 0.65);
+  text-shadow: 0 1px 6px rgba(8, 16, 30, 0.7);
   display: flex;
   flex: none;
   flex-direction: column;
   justify-content: center;
-  min-height: 104px;
+  min-height: 124px;
   padding: 4px 24px;
   text-align: center;
 }
 .caption-text {
   text-wrap: balance;
-  font-size: 25px;
-  font-weight: 600;
-  line-height: 1.12;
+  font-family: 'Caveat Brush', 'Patrick Hand', cursive;
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1;
 }
 .caption-text strong {
-  color: #ffd95a;
+  color: #f2c566;
   display: block;
-  font-size: 42px;
+  font-size: 54px;
   line-height: 1;
 }
 .player {
@@ -664,14 +709,10 @@ img.media {
   width: calc(100% - 48px);
   max-width: 372px;
   margin: 2px auto 14px;
-  padding: 12px 20px 8px;
-  border-radius: 28px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(30, 20, 66, 0.72);
-  box-shadow: 0 10px 30px rgba(14, 8, 40, 0.35);
+  padding: 8px 0 4px;
 }
 .player-track {
-  height: 4px;
+  height: 3px;
   overflow: hidden;
   border-radius: 2px;
   background: rgba(255, 255, 255, 0.24);
@@ -679,7 +720,7 @@ img.media {
 .player-track div {
   height: 100%;
   border-radius: 2px;
-  background: #ffd95a;
+  background: #f2c566;
   transition: width 0.4s;
 }
 .player-buttons {
@@ -707,8 +748,8 @@ img.media {
 .player-main:active {
   width: 56px;
   height: 56px;
-  background: #c8283a;
-  color: #fff;
+  background: #fbf3df;
+  color: #b93a2c;
 }
 .player-button svg {
   display: block;
@@ -744,8 +785,8 @@ img.media {
     opacity 0.4s;
 }
 .finale .caption-text {
-  color: #ffd95a;
-  font-size: 30px;
+  color: #f2c566;
+  font-size: 38px;
 }
 .cake-button {
   width: 78%;
@@ -806,12 +847,12 @@ img.media {
   max-width: 372px;
   margin-bottom: 24px;
   padding: 18px 22px;
-  border-radius: 24px;
-  background: #fffaf1;
-  color: #231f2b;
-  box-shadow: 0 14px 36px rgba(20, 16, 30, 0.24);
-  font-size: 20px;
-  line-height: 1.35;
+  border-radius: 14px;
+  background: #fbf3df;
+  color: #2a2620;
+  box-shadow: 0 14px 36px rgba(8, 16, 30, 0.24);
+  font-size: 23px;
+  line-height: 1.25;
   text-align: center;
 }
 .bubble::after {
@@ -820,7 +861,7 @@ img.media {
   left: 50%;
   margin-left: -14px;
   border: 14px solid transparent;
-  border-top-color: #fffaf1;
+  border-top-color: #fbf3df;
   border-bottom: 0;
   content: '';
 }
@@ -829,19 +870,20 @@ img.media {
   .bubble {
     margin-bottom: 18px;
     padding: 12px 18px;
-    font-size: 17px;
-    line-height: 1.3;
+    font-size: 19px;
+    line-height: 1.2;
   }
 }
 
 /* The end */
 .letter p {
-  margin-top: 14px;
+  margin-top: 29px;
   text-align: left;
 }
 .letter .from {
-  font-size: 22px;
-  font-weight: 600;
+  font-family: 'Caveat Brush', 'Patrick Hand', cursive;
+  font-size: 28px;
+  font-weight: 400;
 }
 .confetti {
   position: fixed;
@@ -852,17 +894,28 @@ img.media {
   pointer-events: none;
 }
 
+/* The letter, on lined paper */
 .card {
   width: 100%;
   margin-top: 18px;
-  padding: 6px 22px 22px;
-  border-radius: 24px;
-  background: #fffaf1;
-  color: #231f2b;
-  box-shadow: 0 14px 36px rgba(20, 16, 30, 0.24);
+  padding: 14px 18px 15px 34px;
+  border-radius: 3px;
+  background:
+    linear-gradient(90deg, transparent 25px, #d98b80 25px, #d98b80 26px, transparent 26px),
+    repeating-linear-gradient(#fbf3df 0, #fbf3df 28px, #bfd0d6 28px, #bfd0d6 29px);
+  box-shadow:
+    0 1px 2px rgba(8, 16, 30, 0.4),
+    0 10px 22px rgba(8, 16, 30, 0.3);
+  color: #2a2f45;
+  font-size: 21px;
+  line-height: 29px;
 }
 .card .from {
-  color: #c8283a;
+  color: #b93a2c;
+}
+
+.letter p:first-child {
+  margin-top: 0;
 }
 
 /* Password screen, used only in the published copy */
@@ -878,10 +931,10 @@ input {
   width: 100%;
   padding: 13px;
   border: 0;
-  box-shadow: 0 8px 24px rgba(20, 16, 30, 0.2);
-  border-radius: 31px;
+  box-shadow: 0 8px 24px rgba(8, 16, 30, 0.2);
+  border-radius: 12px;
   background: #fff;
-  color: #231f2b;
+  color: #2a2620;
   font: inherit;
   font-size: 20px;
   text-align: center;
@@ -903,7 +956,6 @@ input {
   transition: none;
 }
 .lite .bulb,
-.lite .star,
 .lite .flame,
 .lite img.media {
   animation: none;
@@ -912,8 +964,33 @@ input {
 .lite .player,
 .lite .bubble,
 .lite .card,
-.lite .wide {
+.lite .grain {
+  background-image: none;
   box-shadow: none;
+}
+
+/* Short phones: keep the Play button on the screen */
+@media (max-height: 555px) {
+  .center {
+    padding-top: 6px;
+    padding-bottom: 12px;
+  }
+  h1 {
+    font-size: 50px;
+  }
+  .greeting {
+    margin-top: 2px;
+    font-size: 25px;
+  }
+  .party {
+    margin: -14px 0 -16px;
+    transform: scale(0.76);
+  }
+  .wide {
+    min-height: 50px;
+    margin-top: 8px;
+    font-size: 28px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

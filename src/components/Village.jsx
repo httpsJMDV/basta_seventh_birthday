@@ -65,10 +65,10 @@ function Chapel({ x, y }) {
 /** The mountains at the bottom of every screen. Their colours follow the time of day. */
 export default function Village() {
   return (
-    <svg className="village" viewBox="0 0 360 260" preserveAspectRatio="xMidYMax slice">
+    <svg className="village" viewBox="0 0 360 260" preserveAspectRatio="xMidYMax meet">
       <g className="land land-far">
         <path
-          d="M-400 170L-300 80-220 130-130 50-60 140-10 70 20 100 72 30 112 86 150 52 196 104 246 22 296 88 330 56 372 104 440 60 520 120 610 50 760 160V260H-400z"
+          d="M-1000 180L-900 90-800 140-700 60-600 130-500 80-400 150-300 80-220 130-130 50-60 140-10 70 20 100 72 30 112 86 150 52 196 104 246 22 296 88 330 56 372 104 440 60 520 120 610 50 700 120 790 60 890 130 1000 70 1120 140 1240 80 1360 170V260H-1000z"
           fill="currentColor"
         />
         <path d="M72 30L112 86 136 150H82zM246 22L296 88 312 150H252z" fill="#000" opacity="0.1" />
@@ -83,20 +83,31 @@ export default function Village() {
         <Pine x={128} y={150} size={0.42} />
         <Pine x={222} y={152} size={0.42} />
         <Pine x={306} y={138} size={0.6} />
+        <Pine x={-70} y={148} size={0.7} />
+        <Pine x={-150} y={152} size={0.55} />
+        <Pine x={470} y={148} size={0.7} />
+        <Pine x={560} y={156} size={0.55} />
         <House x={-16} y={106} />
         <Chapel x={327} y={98} />
         <path
-          d="M-400 170L-60 156Q-10 132 40 146 84 126 130 154 180 138 232 156 286 128 340 144L420 140 760 170V260H-400z"
+          d="M-1000 170L-60 156Q-10 132 40 146 84 126 130 154 180 138 232 156 286 128 340 144L420 140 1360 170V260H-1000z"
           fill="currentColor"
         />
       </g>
       <g className="land land-near">
+        <Pine x={-110} y={196} size={1} />
+        <Pine x={-200} y={198} size={1.2} />
+        <House x={-290} y={172} />
+        <Pine x={450} y={188} size={1.1} isLit />
+        <Pine x={520} y={192} size={0.9} />
+        <House x={590} y={168} />
+        <Pine x={680} y={194} size={1.1} />
         <Pine x={44} y={186} size={0.7} />
         <Pine x={318} y={190} size={0.7} />
         <House x={336} y={164} size={1.05} />
         <Pine x={13} y={184} size={1.05} isLit />
         <path
-          d="M-400 210L-60 206Q60 186 190 208 290 220 420 196L760 206V260H-400z"
+          d="M-1000 210L-60 206Q60 186 190 208 290 220 420 196L1360 206V260H-1000z"
           fill="currentColor"
         />
       </g>

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import {
   closeIfEnded,
   forgetPassword,
+  getOpenKey,
   getSavedPassword,
   openVault,
   savePassword
@@ -11,6 +12,7 @@ export default function LockScreen({ onOpen }) {
   const [password, setPassword] = useState('');
   const [message, setMessage] = useState('');
   const [isBusy, setIsBusy] = useState(false);
+  const [isAsking, setIsAsking] = useState(false); // only if there is no other way in
 
   async function unlock(text) {
     setIsBusy(true);
@@ -21,6 +23,7 @@ export default function LockScreen({ onOpen }) {
       onOpen(show);
     } catch (error) {
       if (error.message === 'password') forgetPassword();
+      setIsAsking(true);
       setIsBusy(false);
       setMessage(
         {
@@ -33,15 +36,24 @@ export default function LockScreen({ onOpen }) {
   }
 
   useEffect(() => {
-    const saved = window.location.hash.slice(1) || getSavedPassword();
-    if (saved) unlock(saved);
-    else closeIfEnded().catch(() => {});
+    async function enter() {
+      const key = (await getOpenKey()) || window.location.hash.slice(1) || getSavedPassword();
+      if (key) {
+        unlock(key);
+      } else {
+        setIsAsking(true);
+        closeIfEnded().catch(() => {});
+      }
+    }
+    enter();
   }, []);
 
   function handleSubmit(event) {
     event.preventDefault();
     if (password.trim()) unlock(password);
   }
+
+  if (!isAsking) return null;
 
   return (
     <main className="screen">

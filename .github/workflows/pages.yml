@@ -27,6 +27,8 @@ jobs:
       - uses: actions/checkout@v5
       - name: Choose the birthday page or the goodbye page
         run: bash tools/choose-site.sh site
+        env:
+          SITE_KEY: ${{ secrets.SITE_KEY }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

@@ -13,5 +13,10 @@ if [ "$now" -ge "$closes_at" ]; then
   echo "Closed: publishing the goodbye page only."
 else
   cp -r docs/. "$out/"
+  # With the SITE_KEY secret, everyone with the link gets in without a password.
+  if [ -n "${SITE_KEY:-}" ]; then
+    printf '{"key":"%s"}' "$(printf '%s' "$SITE_KEY" | tr -cd 'a-zA-Z0-9-')" > "$out/data/open.json"
+    echo "No password needed."
+  fi
   echo "Open: publishing the birthday page."
 fi

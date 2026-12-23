@@ -20,12 +20,6 @@ const STARS = [
   [49, 36],
   [87, 44]
 ].map(([left, top], i) => ({ left: `${left}%`, top: `${top}%`, size: 2 + (i % 3) }));
-const SPARKLES = [
-  { left: '19%', top: '20%' },
-  { left: '84%', top: '24%' },
-  { left: '5%', top: '29%' },
-  { left: '69%', top: '11%' }
-];
 const FLAKES = [4, 14, 25, 36, 47, 58, 69, 80, 91].map((left, i) => ({
   left: `${left}%`,
   size: 4 + ((i * 5) % 4) * 1.5,
@@ -44,16 +38,6 @@ export default function Scene({ time, hasMoon }) {
         {STARS.map(({ left, top, size }) => (
           <i key={left} className="dot" style={{ left, top, width: size, height: size }} />
         ))}
-        {SPARKLES.map(({ left, top }, i) => (
-          <svg
-            key={left}
-            className="star"
-            viewBox="0 0 20 20"
-            style={{ left, top, animationDelay: `${-i * 0.5}s` }}
-          >
-            <path d="M10 0q1 9 10 10-9 1-10 10Q9 11 0 10 9 9 10 0z" fill="#ffe08a" />
-          </svg>
-        ))}
       </div>
       {hasMoon && <div className="moon" />}
       <div className="sun" />
@@ -71,6 +55,7 @@ export default function Scene({ time, hasMoon }) {
           }}
         />
       ))}
+      <div className="grain" />
       <Garland />
     </div>
   );

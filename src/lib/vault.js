@@ -89,6 +89,19 @@ export async function openVault(text) {
   return { content: JSON.parse(new TextDecoder().decode(opened)), loadMedia };
 }
 
+/**
+ * The key that lets everyone straight in. It is added only when the site is
+ * published, never to the project, so the stored files stay scrambled and the
+ * key disappears from the web when the show closes. Empty if it was not added.
+ */
+export async function getOpenKey() {
+  try {
+    return JSON.parse(await download('data/open.json', 'text')).key;
+  } catch {
+    return '';
+  }
+}
+
 export function getSavedPassword() {
   try {
     return localStorage.getItem(STORAGE_KEY) || '';
