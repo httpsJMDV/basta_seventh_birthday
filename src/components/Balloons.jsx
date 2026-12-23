@@ -8,7 +8,7 @@ export default function Balloons() {
         stroke="#fff"
         strokeWidth="2.5"
       />
-      <g stroke="#111" strokeWidth="4" strokeLinejoin="round">
+      <g stroke="#5a3e36" strokeWidth="3.4" strokeLinejoin="round">
         <path d="M26 72l-6 8h12z" fill="#ff8fbd" />
         <ellipse cx="26" cy="48" rx="20" ry="25" fill="#ff8fbd" />
         <path d="M106 68l-6 8h12z" fill="#e0262f" />

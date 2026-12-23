@@ -13,7 +13,7 @@ const LIGHTS = [
 export default function Tree({ size }) {
   return (
     <svg className={`tree tree-${size}`} viewBox="0 0 120 176" aria-hidden="true">
-      <g stroke="#111" strokeWidth="4" strokeLinejoin="round">
+      <g stroke="#5a3e36" strokeWidth="3.4" strokeLinejoin="round">
         <path d="M52 142h16v28H52z" fill="#8a5232" />
         <path d="M60 78l48 66q-48 14-96 0z" fill="#17a267" />
         <path d="M60 48l38 54q-38 12-76 0z" fill="#1fb576" />
@@ -28,7 +28,7 @@ export default function Tree({ size }) {
           cy={y}
           r="5"
           fill={color}
-          stroke="#111"
+          stroke="#5a3e36"
           strokeWidth="2"
         />
       ))}

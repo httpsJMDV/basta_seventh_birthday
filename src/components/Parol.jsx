@@ -2,8 +2,8 @@
 export default function Parol({ side }) {
   return (
     <svg className={`parol parol-${side}`} viewBox="0 0 80 130" aria-hidden="true">
-      <path d="M40 0v16" stroke="#111" strokeWidth="3" />
-      <g stroke="#111" strokeWidth="3" strokeLinejoin="round">
+      <path d="M40 0v16" stroke="#5a3e36" strokeWidth="3" />
+      <g stroke="#5a3e36" strokeWidth="3" strokeLinejoin="round">
         <circle cx="40" cy="48" r="33" fill="#fff" />
         <path d="M40 16l9 20 22 2-16 15 5 22-20-12-20 12 5-22L9 38l22-2z" fill="#e0262f" />
         <path d="M40 34l5 10 11 1-8 8 2 11-10-6-10 6 2-11-8-8 11-1z" fill="#ffc928" />

@@ -1,4 +1,4 @@
-const BULB_COLORS = ['#ffc928', '#ffffff', '#ff4f9a', '#5fd3ff'];
+const BULB_COLORS = ['#ffd166', '#ff9dbd', '#8fd3ff', '#8ce0b4'];
 const BULBS = Array.from({ length: 12 }, (_, i) => ({
   x: 15 + i * 30,
   y: i % 3 === 1 ? 19 : 14, // follows the curve of the wire
@@ -13,13 +13,14 @@ export default function Garland() {
         d="M0 6q45 20 90 0t90 0 90 0 90 0"
         transform="translate(0 2)"
         fill="none"
-        stroke="#111"
-        strokeWidth="3"
+        stroke="#231f2b"
+        strokeOpacity="0.45"
+        strokeWidth="1.5"
       />
       {BULBS.map(({ x, y, color }, i) => (
         <g key={x} className={i % 2 ? 'bulb bulb-late' : 'bulb'}>
-          <path d={`M${x - 3} ${y - 6}h6v5h-6z`} fill="#111" />
-          <ellipse cx={x} cy={y + 6} rx="6" ry="8" fill={color} stroke="#111" strokeWidth="2" />
+          <circle cx={x} cy={y + 3} r="9" fill={color} opacity="0.28" />
+          <circle cx={x} cy={y + 3} r="4.5" fill={color} />
         </g>
       ))}
     </svg>

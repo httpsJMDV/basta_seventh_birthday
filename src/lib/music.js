@@ -1,5 +1,6 @@
 // Plays the song during the show, and pauses it for videos with their own sound.
 const VOLUME = 0.8;
+const SOFT_VOLUME = 0.15; // while the kitten is talking
 const FADE_STEP = 0.08;
 const FADE_INTERVAL = 40;
 
@@ -8,6 +9,7 @@ audio.loop = true;
 
 let isWanted = false; // the show is running and not paused
 let isQuiet = false; // a video with its own sound is playing
+let isSoft = false;
 let fadeTimer = null;
 
 function play() {
@@ -33,7 +35,7 @@ function fadeTo(target, onDone) {
 function update() {
   if (isWanted && !isQuiet) {
     if (audio.paused) play();
-    fadeTo(VOLUME);
+    fadeTo(isSoft ? SOFT_VOLUME : VOLUME);
   } else {
     fadeTo(0, () => audio.pause());
   }
@@ -49,6 +51,7 @@ export function setSong(address) {
 export function restart() {
   isWanted = true;
   isQuiet = false;
+  isSoft = false;
   clearInterval(fadeTimer);
   audio.volume = VOLUME;
   if (audio.src) audio.currentTime = 0;
@@ -69,5 +72,11 @@ export function pause() {
 export function setQuiet(quiet) {
   if (quiet === isQuiet) return;
   isQuiet = quiet;
+  update();
+}
+
+export function setSoft(soft) {
+  if (soft === isSoft) return;
+  isSoft = soft;
   update();
 }

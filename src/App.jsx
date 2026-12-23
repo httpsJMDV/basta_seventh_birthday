@@ -3,6 +3,7 @@ import EndScreen from './components/EndScreen.jsx';
 import LockScreen from './components/LockScreen.jsx';
 import Slideshow from './components/Slideshow.jsx';
 import StartScreen from './components/StartScreen.jsx';
+import TalkScreen from './components/TalkScreen.jsx';
 import * as music from './lib/music.js';
 import { prepareVideo } from './lib/video.js';
 
@@ -29,7 +30,10 @@ export default function App() {
 
   if (!show) return import.meta.env.DEV ? null : <LockScreen onOpen={setShow} />;
 
-  if (screen === 'show') return <Slideshow {...show} onEnd={() => setScreen('end')} />;
+  if (screen === 'show') return <Slideshow {...show} onEnd={() => setScreen('letter')} />;
+  if (screen === 'letter') {
+    return <TalkScreen content={show.content} onEnd={() => setScreen('end')} />;
+  }
   if (screen === 'end') return <EndScreen content={show.content} onReplay={play} />;
   return <StartScreen {...show} onPlay={play} />;
 }

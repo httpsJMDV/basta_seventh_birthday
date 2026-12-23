@@ -12,7 +12,9 @@ const COLORS = ['red', 'cream', 'green', 'pink', 'gold'];
 const TRANSITIONS = ['glide', 'zoom', 'stack'];
 const TRANSITION_TIME = 900;
 const KITTEN_OFFSET = { x: 56, y: 82 }; // from the corner of the frame
-const FRAME_BORDER = 24; // both sides of the striped frame
+const SIDE_MARGIN = 24; // the same as the player bar and the buttons
+const FRAME_BORDER = 20; // both sides of the white card
+const FIRST_PICTURE_TIME = 700;
 const EXTRA_WORD_TIME = 1500; // big words stay a little longer
 
 function loadPhoto(address) {
@@ -26,8 +28,11 @@ function loadPhoto(address) {
 
 function loadVideo(address) {
   return new Promise((resolve, reject) => {
-    video.onloadedmetadata = () =>
-      resolve({ address, shape: video.videoWidth / video.videoHeight });
+    const finish = () => resolve({ address, shape: video.videoWidth / video.videoHeight });
+    // Wait for the first picture, so the video never slides in as a black box.
+    // Some phones only load it once the video plays, so do not wait too long.
+    video.onloadeddata = finish;
+    video.onloadedmetadata = () => setTimeout(finish, FIRST_PICTURE_TIME);
     video.onerror = reject;
     video.muted = false;
     video.controls = false;
@@ -55,7 +60,7 @@ function useStageSize(stageRef) {
 
 /** The biggest picture of this shape that fits the stage. */
 function fitPicture(stage, shape) {
-  const maxWidth = stage.width - 40 - FRAME_BORDER;
+  const maxWidth = stage.width - 2 * SIDE_MARGIN - FRAME_BORDER;
   const maxHeight = stage.height - 16 - FRAME_BORDER;
   const width = Math.max(Math.min(maxWidth, maxHeight * shape), 0);
   return { width: Math.floor(width), height: Math.floor(width / shape) };
@@ -201,8 +206,8 @@ export default function Slideshow({ content, loadMedia, onEnd }) {
   const color = COLORS[(shown ? shown.index : 0) % COLORS.length];
 
   const picture = fitPicture(stage, shown ? shown.shape : 3 / 4);
-  const kittenX = picture.width / 2 + FRAME_BORDER / 2 - KITTEN_OFFSET.x - 12;
-  const kittenY = picture.height / 2 + FRAME_BORDER / 2 - KITTEN_OFFSET.y - 12;
+  const kittenX = picture.width / 2 + FRAME_BORDER / 2 - KITTEN_OFFSET.x - 10;
+  const kittenY = picture.height / 2 + FRAME_BORDER / 2 - KITTEN_OFFSET.y - 10;
 
   return (
     <main className={`screen show ${color} ${isPaused ? 'is-paused' : ''}`}>

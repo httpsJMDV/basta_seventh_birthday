@@ -15,14 +15,14 @@ export default function Cake() {
             className="flame"
             d={`M${x} 6q7 9 0 14-7-5 0-14z`}
             fill="#ff7a1a"
-            stroke="#111"
+            stroke="#5a3e36"
             strokeWidth="1.5"
           />
-          <path d={`M${x} 22v22`} stroke="#111" strokeWidth="8" />
+          <path d={`M${x} 22v22`} stroke="#5a3e36" strokeWidth="8" />
           <path d={`M${x} 24v20`} stroke={CANDLE_COLORS[i % 2]} strokeWidth="4.5" />
         </g>
       ))}
-      <g stroke="#111" strokeWidth="4" strokeLinejoin="round">
+      <g stroke="#5a3e36" strokeWidth="3.4" strokeLinejoin="round">
         <path d="M16 44h108v28H16z" fill="#ff4f9a" />
         <path d="M6 72h128v38H6z" fill="#fff" />
         <path

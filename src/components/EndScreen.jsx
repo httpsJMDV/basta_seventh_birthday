@@ -26,7 +26,7 @@ export default function EndScreen({ content, onReplay }) {
         </div>
         <h2>Happy Birthday{content.name && `, ${content.name}`}!</h2>
         <p className="greeting">and Merry Christmas!</p>
-        <div className="letter">
+        <div className="letter card">
           {content.letter.map((text) => (
             <p key={text}>{text}</p>
           ))}
