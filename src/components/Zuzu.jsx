@@ -25,7 +25,7 @@ export default function Zuzu({ size, hat = 'santa' }) {
       className={`zuzu zuzu-${size}`}
       viewBox="0 0 140 180"
       role="img"
-      aria-label="Zuzu the zebra"
+      aria-label="A smiling zebra"
     >
       <g stroke="#111" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round">
         <path d="M46 128Q24 122 18 100M94 128q22-6 28-28" fill="none" strokeWidth="18" />

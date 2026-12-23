@@ -23,7 +23,7 @@ export default function StartScreen({ content, loadMedia, onPlay }) {
           <Zuzu size="big" />
           <Cake />
         </div>
-        <p>Zuzu made a show about you.</p>
+        <p>{content.intro}</p>
         <button className="wide" type="button" onClick={onPlay}>
           Play
         </button>
