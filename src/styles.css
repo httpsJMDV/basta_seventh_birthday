@@ -5,9 +5,12 @@
 }
 body {
   margin: 0;
-  background: #ffd21f;
+  background: #d3202a;
   color: #111;
-  font: 500 18px/1.4 Grandstander, 'Trebuchet MS', sans-serif;
+  font:
+    500 18px/1.4 Grandstander,
+    'Trebuchet MS',
+    sans-serif;
 }
 p {
   margin: 0;
@@ -21,7 +24,7 @@ h2 {
   word-wrap: break-word;
 }
 h1 {
-  font-size: 52px;
+  font-size: 46px;
 }
 h2 {
   font-size: 36px;
@@ -48,14 +51,16 @@ button:focus {
   overflow-y: auto;
   transition: background-color 0.5s;
 }
-.pink {
-  background-color: #ff4f9a;
+.red {
+  background-color: #d3202a;
+  color: #fff;
 }
-.turquoise {
-  background-color: #16c5c0;
+.green {
+  background-color: #0a7a4c;
+  color: #fff;
 }
-.yellow {
-  background-color: #ffd21f;
+.gold {
+  background-color: #ffc928;
 }
 .center {
   display: flex;
@@ -63,9 +68,9 @@ button:focus {
   align-items: center;
   justify-content: center;
   max-width: 420px;
-  min-height: 100%;
+  min-height: calc(100% - 34px);
   margin: 0 auto;
-  padding: 24px;
+  padding: 16px 24px 24px;
   text-align: center;
 }
 .wide {
@@ -88,14 +93,12 @@ button:focus {
   animation: dance 1.03s ease-in-out infinite alternate;
 }
 .zuzu-big {
-  width: 210px;
-  height: 270px;
-  margin: 14px 0;
+  width: 158px;
+  height: 203px;
 }
 .zuzu-medium {
   width: 120px;
   height: 154px;
-  margin-bottom: 10px;
 }
 .zuzu-small {
   position: absolute;
@@ -111,6 +114,74 @@ button:focus {
   to {
     transform: rotate(6deg);
   }
+}
+
+/* Christmas and birthday decorations */
+.garland {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 100%;
+  max-width: 420px;
+  height: 34px;
+  margin: 0 auto;
+}
+.bulb {
+  animation: blink 1.6s ease-in-out infinite alternate;
+}
+.bulb-late {
+  animation-delay: -1.6s;
+}
+@keyframes blink {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.45;
+  }
+}
+.parol {
+  position: absolute;
+  top: 18px;
+  width: 58px;
+  height: 94px;
+  transform-origin: 50% 0;
+  animation: sway 2.6s ease-in-out infinite alternate;
+}
+.parol-left {
+  left: 8px;
+}
+.parol-right {
+  right: 8px;
+}
+@keyframes sway {
+  from {
+    transform: rotate(-7deg);
+  }
+  to {
+    transform: rotate(7deg);
+  }
+}
+.greeting {
+  margin-top: 6px;
+  color: #ffd95a;
+  font-size: 25px;
+  font-weight: 800;
+}
+.party {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin: 12px 0 10px;
+}
+.cake {
+  flex: none;
+  width: 130px;
+  height: 112px;
+  margin-left: 4px;
+}
+.flame {
+  animation: blink 0.5s ease-in-out infinite alternate;
 }
 
 /* The show */
@@ -135,7 +206,6 @@ button:focus {
   align-items: center;
   justify-content: center;
   min-height: 0;
-  overflow: hidden;
 }
 .frame {
   position: relative;

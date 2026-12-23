@@ -35,6 +35,7 @@ const BASS = [48, 45, 41, 43, 48, 40, 43, 48, 41, 43, 40, 45, 41, 43, 48, 48];
 const NOTES = createNotes();
 let audio = null;
 let output = null;
+let noise = null;
 let timer = null;
 let nextNote = 0;
 let loopStart = 0;
@@ -50,7 +51,13 @@ function createNotes() {
   CHORDS.forEach((chord, bar) => {
     const start = bar * 4;
     [0, 2].forEach((offset) =>
-      notes.push({ beat: start + offset, pitch: BASS[bar], beats: 1, volume: 0.2, wave: 'triangle' })
+      notes.push({
+        beat: start + offset,
+        pitch: BASS[bar],
+        beats: 1,
+        volume: 0.2,
+        wave: 'triangle'
+      })
     );
     [1, 3].forEach((offset) =>
       chord.forEach((pitch) =>
@@ -58,7 +65,35 @@ function createNotes() {
       )
     );
   });
+  // Soft jingle bells on every half beat, a little louder on the beat.
+  for (let half = 0; half < CHORDS.length * 8; half += 1) {
+    notes.push({ beat: half / 2, isBell: true, volume: half % 2 ? 0.035 : 0.07 });
+  }
   return notes.sort((a, b) => a.beat - b.beat);
+}
+
+function createNoise() {
+  const buffer = audio.createBuffer(1, audio.sampleRate * 0.15, audio.sampleRate);
+  const samples = buffer.getChannelData(0);
+  for (let i = 0; i < samples.length; i += 1) samples[i] = Math.random() * 2 - 1;
+  return buffer;
+}
+
+function playBell(note) {
+  const start = Math.max(loopStart + note.beat * BEAT, audio.currentTime);
+  const source = audio.createBufferSource();
+  const filter = audio.createBiquadFilter();
+  const volume = audio.createGain();
+
+  source.buffer = noise;
+  filter.type = 'highpass';
+  filter.frequency.value = 7000;
+  volume.gain.setValueAtTime(note.volume, start);
+  volume.gain.exponentialRampToValueAtTime(0.001, start + 0.12);
+  source.connect(filter);
+  filter.connect(volume);
+  volume.connect(output);
+  source.start(start);
 }
 
 function playNote(note) {
@@ -82,7 +117,9 @@ function playNote(note) {
 function scheduleNotes() {
   const limit = audio.currentTime + 0.5;
   while (loopStart + NOTES[nextNote].beat * BEAT < limit) {
-    playNote(NOTES[nextNote]);
+    const note = NOTES[nextNote];
+    if (note.isBell) playBell(note);
+    else playNote(note);
     nextNote += 1;
     if (nextNote === NOTES.length) {
       nextNote = 0;
@@ -99,6 +136,7 @@ export function start() {
     audio = new AudioContext();
     output = audio.createGain();
     output.connect(audio.destination);
+    noise = createNoise();
     loopStart = audio.currentTime + 0.1;
   }
   audio.resume();

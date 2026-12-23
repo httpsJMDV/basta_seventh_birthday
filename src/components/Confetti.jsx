@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-const COLORS = ['#ff4f9a', '#ffffff', '#16c5c0', '#111111'];
+const COLORS = ['#e0262f', '#ffffff', '#ffc928', '#ff4f9a'];
 const COUNT = 60;
 const DURATION = 6000;
 

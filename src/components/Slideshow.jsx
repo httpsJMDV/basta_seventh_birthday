@@ -2,9 +2,10 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import * as music from '../lib/music.js';
 import useWakeLock from '../lib/useWakeLock.js';
 import { playVideo, video } from '../lib/video.js';
+import Garland from './Garland.jsx';
 import Zuzu from './Zuzu.jsx';
 
-const COLORS = ['pink', 'turquoise', 'yellow'];
+const COLORS = ['red', 'green', 'gold'];
 const FRAME_BORDER = 24; // both sides of the striped frame
 const EXTRA_WORD_TIME = 1500; // big words stay a little longer
 
@@ -19,7 +20,8 @@ function loadPhoto(address) {
 
 function loadVideo(address) {
   return new Promise((resolve, reject) => {
-    video.onloadedmetadata = () => resolve({ address, shape: video.videoWidth / video.videoHeight });
+    video.onloadedmetadata = () =>
+      resolve({ address, shape: video.videoWidth / video.videoHeight });
     video.onerror = reject;
     video.muted = false;
     video.controls = false;
@@ -148,6 +150,8 @@ export default function Slideshow({ content, loadMedia, onEnd }) {
         <div style={{ width: `${((index + 1) / slides.length) * 100}%` }} />
       </div>
 
+      <Garland />
+
       <div ref={stageRef} className="stage">
         {shown && (
           <div key={shown.index} className="frame">
@@ -158,7 +162,7 @@ export default function Slideshow({ content, loadMedia, onEnd }) {
                 <img className="media" src={shown.address} alt="" />
               )}
             </div>
-            <Zuzu size="small" />
+            <Zuzu size="small" hat={shown.index % 2 ? 'party' : 'santa'} />
           </div>
         )}
       </div>

@@ -1,5 +1,11 @@
 import { useEffect, useState } from 'react';
-import { closeIfEnded, forgetPassword, getSavedPassword, openVault, savePassword } from '../lib/vault.js';
+import {
+  closeIfEnded,
+  forgetPassword,
+  getSavedPassword,
+  openVault,
+  savePassword
+} from '../lib/vault.js';
 
 export default function LockScreen({ onOpen }) {
   const [password, setPassword] = useState('');
@@ -38,7 +44,7 @@ export default function LockScreen({ onOpen }) {
   }
 
   return (
-    <main className="screen yellow">
+    <main className="screen red">
       <form className="center" onSubmit={handleSubmit}>
         <h1 className="lock-title">A little gift is inside</h1>
         <label htmlFor="password">Type or paste the password to open it</label>

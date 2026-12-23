@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
 import * as music from '../lib/music.js';
+import Cake from './Cake.jsx';
 import Confetti from './Confetti.jsx';
+import Garland from './Garland.jsx';
 import Zuzu from './Zuzu.jsx';
 
 export default function EndScreen({ content, onReplay }) {
@@ -11,10 +13,15 @@ export default function EndScreen({ content, onReplay }) {
   }, []);
 
   return (
-    <main className="screen yellow">
+    <main className="screen green">
+      <Garland />
       <div className="center">
-        <Zuzu size="medium" />
+        <div className="party">
+          <Zuzu size="medium" hat="party" />
+          <Cake />
+        </div>
         <h2>Happy Birthday{content.name && `, ${content.name}`}!</h2>
+        <p className="greeting">and Merry Christmas!</p>
         <div className="letter">
           {content.letter.map((text) => (
             <p key={text}>{text}</p>
