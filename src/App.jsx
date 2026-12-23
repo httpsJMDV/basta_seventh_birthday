@@ -64,7 +64,7 @@ export default function App() {
 
   return (
     <>
-      <Scene time={show ? getTime(screen, progress) : 'night'} />
+      <Scene time={getTime(screen, progress)} hasMoon={Boolean(show)} />
       {renderScreen()}
     </>
   );

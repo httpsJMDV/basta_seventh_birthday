@@ -34,7 +34,7 @@ const FLAKES = [4, 14, 25, 36, 47, 58, 69, 80, 91].map((left, i) => ({
 }));
 
 /** One world behind every screen. The time goes from sunset to Christmas morning. */
-export default function Scene({ time }) {
+export default function Scene({ time, hasMoon }) {
   return (
     <div className={`scene is-${time}`} aria-hidden="true">
       {TIMES.map((name) => (
@@ -55,7 +55,7 @@ export default function Scene({ time }) {
           </svg>
         ))}
       </div>
-      <div className="moon" />
+      {hasMoon && <div className="moon" />}
       <div className="sun" />
       <Village />
       {FLAKES.map(({ left, size, duration, delay }) => (

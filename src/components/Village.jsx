@@ -1,12 +1,52 @@
-/** A nipa hut on stilts, with a warm window. */
-function Hut({ x, y, size = 1 }) {
+const LIGHT_COLORS = ['#ffd76a', '#ff8fb3', '#8fd3ff'];
+const LIGHT_PLACES = [
+  [0, -30],
+  [-6, -18],
+  [6, -14],
+  [-9, -2],
+  [2, -4],
+  [11, 4],
+  [-4, 6]
+];
+
+/** A pine tree. "isLit" adds Christmas lights and a star. */
+function Pine({ x, y, size = 1, isLit = false }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${size})`}>
-      <path d="M6 30v12M34 30v12M20 30v12" stroke="currentColor" strokeWidth="3" />
-      <path d="M4 14h32v18H4z" fill="currentColor" />
-      <path d="M-4 17L9-3h22l13 20z" fill="currentColor" />
-      <path d="M-4 17L9-3h22l13 20z" fill="#fff" opacity="0.09" />
-      <path className="window-light" d="M10 20h8v8h-8zM23 20h8v8h-8z" />
+      <path
+        d="M-3 8h6v12h-6zM0-46L13-22H7L17-6H10L21 11H-21L-10-6H-17L-7-22H-13z"
+        fill="currentColor"
+      />
+      {isLit && (
+        <>
+          <path
+            d="M0-56l2.6 6 6.4.6-4.9 4.2 1.5 6.3L0-42.2l-5.6 3.3 1.5-6.3-4.9-4.2 6.4-.6z"
+            fill="#ffd76a"
+          />
+          {LIGHT_PLACES.map(([cx, cy], i) => (
+            <circle
+              key={cy}
+              className={i % 2 ? 'bulb bulb-late' : 'bulb'}
+              cx={cx}
+              cy={cy}
+              r="2.2"
+              fill={LIGHT_COLORS[i % LIGHT_COLORS.length]}
+            />
+          ))}
+        </>
+      )}
+    </g>
+  );
+}
+
+/** A cosy little house with a chimney and warm windows. */
+function House({ x, y, size = 1 }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${size})`}>
+      <path d="M4 16h32v24H4zM27-2h6v12h-6z" fill="currentColor" />
+      <path d="M-2 18L20-2l22 20z" fill="currentColor" />
+      <path d="M-2 18L20-2l22 20-4 1L20 3 2 19z" fill="#fff" opacity="0.55" />
+      <path className="window-light" d="M9 23h8v9H9zM23 23h8v9h-8z" />
     </g>
   );
 }
@@ -22,45 +62,43 @@ function Chapel({ x, y }) {
   );
 }
 
-function Palm({ x, y, size = 1, lean = 1 }) {
-  return (
-    <g transform={`translate(${x} ${y}) scale(${size * lean} ${size})`}>
-      <path
-        d="M0 70Q2 34 14 4"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="4.5"
-        strokeLinecap="round"
-      />
-      <path
-        d="M14 4Q-4-10-20 6-4 0 14 4zM14 4Q4-20-12-20 6-12 14 4zM14 4Q20-20 36-18 20-10 14 4zM14 4Q34-8 46 10 30 0 14 4zM14 4Q28 8 32 26 20 14 14 4zM14 4Q0 8-4 24 4 12 14 4z"
-        fill="currentColor"
-      />
-    </g>
-  );
-}
-
-/** The land at the bottom of every screen. Its colours change with the time of day. */
+/** The mountains at the bottom of every screen. Their colours follow the time of day. */
 export default function Village() {
   return (
     <svg className="village" viewBox="0 0 360 260" preserveAspectRatio="xMidYMax slice">
       <g className="land land-far">
         <path
-          d="M-60 120Q10 44 86 98 150 24 226 90 282 46 330 78 380 60 420 100V260H-60z"
+          d="M-400 170L-300 80-220 130-130 50-60 140-10 70 20 100 72 30 112 86 150 52 196 104 246 22 296 88 330 56 372 104 440 60 520 120 610 50 760 160V260H-400z"
           fill="currentColor"
+        />
+        <path d="M72 30L112 86 136 150H82zM246 22L296 88 312 150H252z" fill="#000" opacity="0.1" />
+        <path
+          className="snowcap"
+          d="M72 30L54.2 54 62 51 70 60 79 50 89.9 55zM246 22L229 50 238 47 246 58 255 47 268.7 52zM150 52L134.4 66 143 65 149 72 155 64 164.2 68zM330 56L315 70 323 69 330 77 336 68 344 72z"
         />
       </g>
       <g className="land land-middle">
-        <Palm x={52} y={82} size={0.8} lean={-1} />
-        <Hut x={-16} y={98} size={1.05} />
-        <Chapel x={327} y={94} />
-        <Palm x={304} y={72} size={0.95} />
-        <path d="M-60 150Q60 112 180 146 290 116 420 150V260H-60z" fill="currentColor" />
+        <Pine x={34} y={136} size={0.62} />
+        <Pine x={52} y={140} size={0.5} />
+        <Pine x={128} y={150} size={0.42} />
+        <Pine x={222} y={152} size={0.42} />
+        <Pine x={306} y={138} size={0.6} />
+        <House x={-16} y={106} />
+        <Chapel x={327} y={98} />
+        <path
+          d="M-400 170L-60 156Q-10 132 40 146 84 126 130 154 180 138 232 156 286 128 340 144L420 140 760 170V260H-400z"
+          fill="currentColor"
+        />
       </g>
       <g className="land land-near">
-        <Hut x={332} y={160} size={1.15} />
-        <Palm x={14} y={140} size={1.05} />
-        <path d="M-60 208Q70 178 190 204 290 220 420 190V260H-60z" fill="currentColor" />
+        <Pine x={44} y={186} size={0.7} />
+        <Pine x={318} y={190} size={0.7} />
+        <House x={336} y={164} size={1.05} />
+        <Pine x={13} y={184} size={1.05} isLit />
+        <path
+          d="M-400 210L-60 206Q60 186 190 208 290 220 420 196L760 206V260H-400z"
+          fill="currentColor"
+        />
       </g>
     </svg>
   );

@@ -321,10 +321,21 @@ button:focus-visible {
   bottom: 0;
   left: 0;
   width: 100%;
-  height: 46%;
+  height: 72.3vw;
+  max-height: 46%;
 }
 .land {
   transition: color 3s ease-in-out;
+}
+.snowcap {
+  fill: #fff;
+  opacity: 0.62;
+}
+.is-night .snowcap {
+  opacity: 0.4;
+}
+.is-morning .snowcap {
+  opacity: 0.95;
 }
 .window-light {
   fill: #ffd76a;
