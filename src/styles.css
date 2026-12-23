@@ -5,7 +5,7 @@
 }
 body {
   margin: 0;
-  background: #c8283a;
+  background: #1d1a4b;
   color: #231f2b;
   font:
     500 18px/1.4 Fredoka,
@@ -24,7 +24,8 @@ h2 {
   word-wrap: break-word;
 }
 h1 {
-  font-size: 48px;
+  font-size: 54px;
+  text-shadow: 0 4px 0 rgba(26, 16, 62, 0.28);
   letter-spacing: -0.5px;
 }
 h2 {
@@ -48,39 +49,20 @@ button:focus-visible {
 
 /* Screens */
 .screen {
-  background-image: radial-gradient(
-    circle at 50% 0,
-    rgba(255, 255, 255, 0.18),
-    rgba(255, 255, 255, 0) 65%
-  );
   position: fixed;
   top: 0;
   right: 0;
   bottom: 0;
   left: 0;
   overflow-y: auto;
-  transition: background-color 0.8s;
-}
-.red {
-  background-color: #c8283a;
+  padding-top: 34px;
   color: #fff;
 }
-.green {
-  background-color: #0f6b4a;
-  color: #fff;
+.morning-text {
+  color: #2b2350;
 }
-.cream {
-  background-color: #fbf3e6;
-}
-.pink {
-  background-color: #f9c3d3;
-}
-.night {
-  background-color: #20224a;
-  color: #fff;
-}
-.gold {
-  background-color: #f7c548;
+.morning-text .greeting {
+  color: #c8283a;
 }
 .center {
   position: relative;
@@ -89,14 +71,16 @@ button:focus-visible {
   align-items: center;
   justify-content: center;
   max-width: 420px;
-  min-height: calc(100% - 34px);
+  min-height: 100%;
   margin: 0 auto;
   padding: 16px 24px 24px;
   text-align: center;
 }
 .wide {
   background: #c8283a;
-  box-shadow: 0 8px 24px rgba(20, 16, 30, 0.28);
+  box-shadow:
+    inset 0 -5px 0 rgba(90, 10, 30, 0.28),
+    0 10px 26px rgba(20, 12, 46, 0.35);
   width: 100%;
   min-height: 62px;
   margin-top: 18px;
@@ -162,7 +146,10 @@ button:focus-visible {
 
 /* Christmas and birthday decorations */
 .garland {
-  position: relative;
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
   display: block;
   flex: none;
   width: 100%;
@@ -229,14 +216,154 @@ button:focus-visible {
   animation: blink 0.5s ease-in-out infinite alternate;
 }
 
-.sky {
-  position: absolute;
+/* The world behind every screen */
+.scene,
+.light,
+.stars {
+  position: fixed;
   top: 0;
   right: 0;
   bottom: 0;
   left: 0;
   overflow: hidden;
   pointer-events: none;
+}
+.light {
+  position: absolute;
+  opacity: 0;
+  transition: opacity 3s ease-in-out;
+}
+.light-dusk {
+  background: linear-gradient(#2c2560 0%, #5d3580 30%, #b9507f 52%, #f58f6c 68%, #ffc27d 82%);
+}
+.light-evening {
+  background: linear-gradient(#17174a 0%, #332c7a 38%, #6a4699 62%, #b0659f 80%);
+}
+.light-night {
+  background: linear-gradient(#0b0d30 0%, #1a1f57 45%, #343c86 75%, #4b4f9b 90%);
+}
+.light-morning {
+  background: linear-gradient(#7cc3ee 0%, #b9e2f4 34%, #ffeccb 60%, #ffcf9f 78%);
+}
+.is-dusk .light-dusk,
+.is-evening .light-evening,
+.is-night .light-night,
+.is-morning .light-morning {
+  opacity: 1;
+}
+.stars {
+  position: absolute;
+  opacity: 0.45;
+  transition: opacity 3s;
+}
+.is-evening .stars {
+  opacity: 0.8;
+}
+.is-night .stars {
+  opacity: 1;
+}
+.is-morning .stars {
+  opacity: 0;
+}
+.dot {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.8;
+}
+.moon,
+.sun {
+  position: absolute;
+  border-radius: 50%;
+  transition:
+    transform 4s ease-in-out,
+    opacity 3s;
+}
+.moon {
+  top: 8%;
+  right: 7%;
+  width: 62px;
+  height: 62px;
+  background: #fff0c9;
+  box-shadow:
+    inset -9px -6px 0 rgba(224, 178, 120, 0.35),
+    0 0 44px rgba(255, 232, 180, 0.55);
+}
+.is-dusk .moon {
+  transform: translate(10px, 36vh);
+}
+.is-evening .moon {
+  transform: translateY(12vh);
+}
+.is-morning .moon {
+  opacity: 0;
+  transform: translateY(-20vh);
+}
+.sun {
+  top: 38%;
+  left: 50%;
+  width: 130px;
+  height: 130px;
+  margin-left: -65px;
+  background: #fffbe6;
+  box-shadow:
+    0 0 0 26px rgba(255, 246, 205, 0.45),
+    0 0 0 60px rgba(255, 246, 205, 0.25);
+  opacity: 0;
+  transform: translateY(26vh);
+}
+.is-morning .sun {
+  opacity: 1;
+  transform: none;
+}
+.village {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 46%;
+}
+.land {
+  transition: color 3s ease-in-out;
+}
+.window-light {
+  fill: #ffd76a;
+}
+.is-dusk .land-far {
+  color: #8d4382;
+}
+.is-dusk .land-middle {
+  color: #542c6b;
+}
+.is-dusk .land-near {
+  color: #2c1c4c;
+}
+.is-evening .land-far {
+  color: #4a3a87;
+}
+.is-evening .land-middle {
+  color: #2d2560;
+}
+.is-evening .land-near {
+  color: #19163f;
+}
+.is-night .land-far {
+  color: #2a2f70;
+}
+.is-night .land-middle {
+  color: #1a1d4e;
+}
+.is-night .land-near {
+  color: #0e1033;
+}
+.is-morning .land-far {
+  color: #9bd0b8;
+}
+.is-morning .land-middle {
+  color: #56ab8c;
+}
+.is-morning .land-near {
+  color: #2b7d66;
 }
 .flake {
   position: absolute;
@@ -270,15 +397,6 @@ button:focus-visible {
   to {
     transform: scale(0.45);
   }
-}
-.snow-hill {
-  position: absolute;
-  right: -20%;
-  bottom: -60px;
-  left: -20%;
-  height: 130px;
-  border-radius: 50%;
-  background: #fff;
 }
 .tree {
   display: block;
@@ -337,7 +455,13 @@ button:focus-visible {
   padding: 10px;
   border-radius: 28px;
   background: #fff;
-  box-shadow: 0 14px 36px rgba(20, 16, 30, 0.24);
+  box-shadow: 0 16px 40px rgba(14, 8, 40, 0.42);
+}
+.tilt-left {
+  transform: rotate(-1.2deg);
+}
+.tilt-right {
+  transform: rotate(1.2deg);
 }
 .picture {
   overflow: hidden;
@@ -501,6 +625,8 @@ img.media {
   }
 }
 .caption {
+  position: relative;
+  text-shadow: 0 2px 10px rgba(14, 8, 40, 0.65);
   display: flex;
   flex: none;
   flex-direction: column;
@@ -516,6 +642,7 @@ img.media {
   line-height: 1.12;
 }
 .caption-text strong {
+  color: #ffd95a;
   display: block;
   font-size: 42px;
   line-height: 1;
@@ -528,19 +655,20 @@ img.media {
   margin: 2px auto 14px;
   padding: 12px 20px 8px;
   border-radius: 28px;
-  background: #fff;
-  box-shadow: 0 8px 24px rgba(20, 16, 30, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(30, 20, 66, 0.72);
+  box-shadow: 0 10px 30px rgba(14, 8, 40, 0.35);
 }
 .player-track {
   height: 4px;
   overflow: hidden;
   border-radius: 2px;
-  background: #e9e6ee;
+  background: rgba(255, 255, 255, 0.24);
 }
 .player-track div {
   height: 100%;
   border-radius: 2px;
-  background: #c8283a;
+  background: #ffd95a;
   transition: width 0.4s;
 }
 .player-buttons {
@@ -555,13 +683,13 @@ img.media {
   padding: 12px;
   border-radius: 50%;
   background: transparent;
-  color: #2b2a33;
+  color: #fff;
   transition:
     transform 0.15s,
     background-color 0.15s;
 }
 .player-button:active {
-  background: #f1eef5;
+  background: rgba(255, 255, 255, 0.16);
   transform: scale(0.93);
 }
 .player-main,
@@ -584,8 +712,6 @@ img.media {
 /* Transitions still finish when paused, so a photo never stops halfway. */
 .is-paused .kitten,
 .is-paused .mouth,
-.is-paused .flake,
-.is-paused .bulb,
 .is-paused img.media {
   animation-play-state: paused !important;
 }
@@ -757,6 +883,13 @@ input {
 /* A phone that struggles gets fewer decorations. See lib/liteMode.js. */
 .lite .flake:nth-of-type(n + 5) {
   display: none;
+}
+.lite .light,
+.lite .stars,
+.lite .land,
+.lite .moon,
+.lite .sun {
+  transition: none;
 }
 .lite .bulb,
 .lite .star,

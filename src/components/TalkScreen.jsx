@@ -3,10 +3,8 @@ import * as music from '../lib/music.js';
 import useShowPause from '../lib/useShowPause.js';
 import useWakeLock from '../lib/useWakeLock.js';
 import { say } from '../lib/voice.js';
-import Garland from './Garland.jsx';
 import Kitten from './Kitten.jsx';
 import PlayerBar from './PlayerBar.jsx';
-import Sky from './Sky.jsx';
 
 const PAUSE_BETWEEN_LINES = 700;
 
@@ -76,9 +74,7 @@ export default function TalkScreen({ content, loadMedia, onEnd }) {
   }, [line, index, voice, isPaused, loadMedia, goNext]);
 
   return (
-    <main className={`screen show green ${isPaused ? 'is-paused' : ''}`}>
-      <Sky hasStars />
-      <Garland />
+    <main className={`screen show ${isPaused ? 'is-paused' : ''}`}>
       <div className="talk">
         <div className="bubble" aria-live="polite">
           <p key={index} className="rise">

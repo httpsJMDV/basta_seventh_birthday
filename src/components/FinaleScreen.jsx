@@ -4,10 +4,8 @@ import useShowPause from '../lib/useShowPause.js';
 import useWakeLock from '../lib/useWakeLock.js';
 import Cake from './Cake.jsx';
 import Fireworks from './Fireworks.jsx';
-import Garland from './Garland.jsx';
 import PhotoSeven from './PhotoSeven.jsx';
 import PlayerBar from './PlayerBar.jsx';
-import Sky from './Sky.jsx';
 
 // The finale plays in this order. "time" is how long each part stays.
 const PARTS = [
@@ -53,9 +51,7 @@ export default function FinaleScreen({ content, loadMedia, onEnd }) {
   const isBlownOut = part.name === 'blow' || part.name === 'fireworks';
 
   return (
-    <main className={`screen show night finale ${isPaused ? 'is-paused' : ''}`}>
-      <Sky hasStars />
-      <Garland />
+    <main className={`screen show finale ${isPaused ? 'is-paused' : ''}`}>
       <div ref={stageRef} className="stage">
         {part.name === 'seven' && picture && <PhotoSeven picture={picture} stage={stage} />}
         {part.name !== 'seven' && (

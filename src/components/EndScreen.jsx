@@ -2,9 +2,7 @@ import { useEffect } from 'react';
 import * as music from '../lib/music.js';
 import Cake from './Cake.jsx';
 import Confetti from './Confetti.jsx';
-import Garland from './Garland.jsx';
 import Kitten from './Kitten.jsx';
-import Sky from './Sky.jsx';
 import Tree from './Tree.jsx';
 
 export default function EndScreen({ content, onReplay }) {
@@ -15,9 +13,7 @@ export default function EndScreen({ content, onReplay }) {
   }, []);
 
   return (
-    <main className="screen green">
-      <Sky hasStars />
-      <Garland />
+    <main className="screen morning-text">
       <div className="center">
         <div className="party">
           <Tree size="medium" />

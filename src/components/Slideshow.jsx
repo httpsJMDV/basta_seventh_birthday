@@ -5,12 +5,9 @@ import useShowPause from '../lib/useShowPause.js';
 import useWakeLock from '../lib/useWakeLock.js';
 import { playVideo, video } from '../lib/video.js';
 import Confetti from './Confetti.jsx';
-import Garland from './Garland.jsx';
 import Kitten from './Kitten.jsx';
 import PlayerBar from './PlayerBar.jsx';
-import Sky from './Sky.jsx';
 
-const COLORS = ['red', 'cream', 'green', 'pink', 'gold'];
 const TRANSITIONS = ['glide', 'zoom', 'stack'];
 const TRANSITION_TIME = 900;
 const KITTEN_OFFSET = { x: 56, y: 82 }; // from the corner of the frame
@@ -57,7 +54,7 @@ function Frame({ frame, stage, direction }) {
     <div
       className={`slide ${direction} ${isLeaving ? `is-leaving leave-${style}` : `is-entering ${style}`}`}
     >
-      <div className="frame">
+      <div className={`frame ${frame.index % 2 ? 'tilt-right' : 'tilt-left'}`}>
         <div className="picture" style={fitPicture(stage, shape)}>
           {slide.video ? <VideoBox /> : <img className="media" src={address} alt="" />}
         </div>
@@ -86,7 +83,7 @@ function VideoBox() {
   return <div ref={boxRef} className="media" />;
 }
 
-export default function Slideshow({ content, loadMedia, onEnd }) {
+export default function Slideshow({ content, loadMedia, onProgress, onEnd }) {
   const { slides, photoSeconds } = content;
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState('forward');
@@ -144,6 +141,11 @@ export default function Slideshow({ content, loadMedia, onEnd }) {
     };
   }, [index, slides, content, loadMedia, goNext]);
 
+  // The sky behind the show gets darker as the show goes on.
+  useEffect(() => {
+    onProgress(index / slides.length);
+  }, [index, slides, onProgress]);
+
   // Remove the old slide once its transition is over.
   useEffect(() => {
     if (frames.length < 2) return undefined;
@@ -182,17 +184,12 @@ export default function Slideshow({ content, loadMedia, onEnd }) {
     []
   );
 
-  const color = COLORS[(shown ? shown.index : 0) % COLORS.length];
-
   const picture = fitPicture(stage, shown ? shown.shape : 3 / 4);
   const kittenX = picture.width / 2 + FRAME_BORDER / 2 - KITTEN_OFFSET.x - 10;
   const kittenY = picture.height / 2 + FRAME_BORDER / 2 - KITTEN_OFFSET.y - 10;
 
   return (
-    <main className={`screen show ${color} ${isPaused ? 'is-paused' : ''}`}>
-      <Sky />
-      <Garland />
-
+    <main className={`screen show ${isPaused ? 'is-paused' : ''}`}>
       <div ref={stageRef} className="stage">
         {frames.map((frame) => (
           <Frame key={frame.index} frame={frame} stage={stage} direction={direction} />

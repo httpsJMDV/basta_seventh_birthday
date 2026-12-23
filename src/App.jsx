@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import EndScreen from './components/EndScreen.jsx';
 import FinaleScreen from './components/FinaleScreen.jsx';
 import LockScreen from './components/LockScreen.jsx';
+import Scene from './components/Scene.jsx';
 import Slideshow from './components/Slideshow.jsx';
 import StartScreen from './components/StartScreen.jsx';
 import TalkScreen from './components/TalkScreen.jsx';
@@ -9,9 +10,19 @@ import * as music from './lib/music.js';
 import { prepareVideo } from './lib/video.js';
 import { prepareVoice } from './lib/voice.js';
 
+/** The story starts at sunset and ends on Christmas morning. */
+function getTime(screen, progress) {
+  if (screen === 'letter' || screen === 'end') return 'morning';
+  if (screen === 'finale') return 'night';
+  if (screen === 'show' && progress > 0.66) return 'night';
+  if (screen === 'show' && progress > 0.3) return 'evening';
+  return 'dusk';
+}
+
 export default function App() {
   const [show, setShow] = useState(null); // { content, loadMedia }
   const [screen, setScreen] = useState('start');
+  const [progress, setProgress] = useState(0); // how much of the slideshow is over
 
   // On this PC the private files open directly. The published copy leaves
   // this part out and uses the password lock instead.
@@ -23,23 +34,38 @@ export default function App() {
     }
   }, []);
 
-  function play() {
+  const play = useCallback(() => {
     // Phones only allow sound that starts from a tap, so everything starts here.
     music.restart();
     prepareVideo();
     prepareVoice();
+    setProgress(0);
     setScreen('show');
+  }, []);
+  const openFinale = useCallback(() => setScreen('finale'), []);
+  const openLetter = useCallback(() => setScreen('letter'), []);
+  const openEnd = useCallback(() => setScreen('end'), []);
+
+  function renderScreen() {
+    if (!show) return import.meta.env.DEV ? null : <LockScreen onOpen={setShow} />;
+    switch (screen) {
+      case 'show':
+        return <Slideshow {...show} onProgress={setProgress} onEnd={openFinale} />;
+      case 'finale':
+        return <FinaleScreen {...show} onEnd={openLetter} />;
+      case 'letter':
+        return <TalkScreen {...show} onEnd={openEnd} />;
+      case 'end':
+        return <EndScreen content={show.content} onReplay={play} />;
+      default:
+        return <StartScreen {...show} onPlay={play} />;
+    }
   }
 
-  if (!show) return import.meta.env.DEV ? null : <LockScreen onOpen={setShow} />;
-
-  if (screen === 'show') return <Slideshow {...show} onEnd={() => setScreen('finale')} />;
-  if (screen === 'finale') {
-    return <FinaleScreen {...show} onEnd={() => setScreen('letter')} />;
-  }
-  if (screen === 'letter') {
-    return <TalkScreen {...show} onEnd={() => setScreen('end')} />;
-  }
-  if (screen === 'end') return <EndScreen content={show.content} onReplay={play} />;
-  return <StartScreen {...show} onPlay={play} />;
+  return (
+    <>
+      <Scene time={show ? getTime(screen, progress) : 'night'} />
+      {renderScreen()}
+    </>
+  );
 }

@@ -3,10 +3,8 @@ import { checkSpeed } from '../lib/liteMode.js';
 import * as music from '../lib/music.js';
 import Balloons from './Balloons.jsx';
 import Cake from './Cake.jsx';
-import Garland from './Garland.jsx';
 import Parol from './Parol.jsx';
 import Presents from './Presents.jsx';
-import Sky from './Sky.jsx';
 import Tree from './Tree.jsx';
 import Kitten from './Kitten.jsx';
 
@@ -23,9 +21,7 @@ export default function StartScreen({ content, loadMedia, onPlay }) {
   }, [content, loadMedia]);
 
   return (
-    <main className="screen green">
-      <Sky hasStars hasHill />
-      <Garland />
+    <main className="screen">
       <Parol side="left" />
       <Parol side="right" />
       <div className="center">
