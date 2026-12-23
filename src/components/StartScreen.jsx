@@ -1,8 +1,11 @@
 import { useEffect } from 'react';
 import * as music from '../lib/music.js';
+import Balloons from './Balloons.jsx';
 import Cake from './Cake.jsx';
 import Garland from './Garland.jsx';
 import Parol from './Parol.jsx';
+import Sky from './Sky.jsx';
+import Tree from './Tree.jsx';
 import Kitten from './Kitten.jsx';
 
 export default function StartScreen({ content, loadMedia, onPlay }) {
@@ -17,6 +20,7 @@ export default function StartScreen({ content, loadMedia, onPlay }) {
 
   return (
     <main className="screen green">
+      <Sky hasStars hasHill />
       <Garland />
       <Parol side="left" />
       <Parol side="right" />
@@ -24,8 +28,12 @@ export default function StartScreen({ content, loadMedia, onPlay }) {
         <h1>Happy Birthday{content.name && `, ${content.name}`}!</h1>
         <p className="greeting">and Merry Christmas!</p>
         <div className="party">
+          <Tree size="big" />
           <Kitten size="big" />
-          <Cake />
+          <div className="cake-spot">
+            <Balloons />
+            <Cake />
+          </div>
         </div>
         <p>{content.intro}</p>
         <button className="wide" type="button" onClick={onPlay}>

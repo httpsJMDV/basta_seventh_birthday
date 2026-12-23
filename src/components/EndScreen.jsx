@@ -4,6 +4,8 @@ import Cake from './Cake.jsx';
 import Confetti from './Confetti.jsx';
 import Garland from './Garland.jsx';
 import Kitten from './Kitten.jsx';
+import Sky from './Sky.jsx';
+import Tree from './Tree.jsx';
 
 export default function EndScreen({ content, onReplay }) {
   useEffect(() => {
@@ -14,9 +16,11 @@ export default function EndScreen({ content, onReplay }) {
 
   return (
     <main className="screen green">
+      <Sky hasStars />
       <Garland />
       <div className="center">
         <div className="party">
+          <Tree size="medium" />
           <Kitten size="medium" hat="party" />
           <Cake />
         </div>

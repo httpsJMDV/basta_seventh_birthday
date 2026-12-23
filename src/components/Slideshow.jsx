@@ -2,10 +2,14 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import * as music from '../lib/music.js';
 import useWakeLock from '../lib/useWakeLock.js';
 import { playVideo, video } from '../lib/video.js';
+import Confetti from './Confetti.jsx';
 import Garland from './Garland.jsx';
 import Kitten from './Kitten.jsx';
+import Presents from './Presents.jsx';
+import Sky from './Sky.jsx';
+import Tree from './Tree.jsx';
 
-const COLORS = ['red', 'green', 'gold'];
+const COLORS = ['red', 'cream', 'green', 'pink', 'gold'];
 const FRAME_BORDER = 24; // both sides of the striped frame
 const EXTRA_WORD_TIME = 1500; // big words stay a little longer
 
@@ -146,6 +150,7 @@ export default function Slideshow({ content, loadMedia, onEnd }) {
 
   return (
     <main className={`screen show ${color} ${isPaused ? 'is-paused' : ''}`}>
+      <Sky />
       <div className="progress">
         <div style={{ width: `${((index + 1) / slides.length) * 100}%` }} />
       </div>
@@ -179,6 +184,7 @@ export default function Slideshow({ content, loadMedia, onEnd }) {
       </div>
 
       <div className="controls">
+        <Tree size="small" />
         <ControlButton
           label="Back"
           icon="M18 4v16L8 12zM5 4h3v16H5z"
@@ -190,7 +196,9 @@ export default function Slideshow({ content, loadMedia, onEnd }) {
           onClick={() => setIsPaused(!isPaused)}
         />
         <ControlButton label="Next" icon="M6 4v16l10-8zM16 4h3v16h-3z" onClick={goNext} />
+        <Presents />
       </div>
+      <Confetti />
     </main>
   );
 }
