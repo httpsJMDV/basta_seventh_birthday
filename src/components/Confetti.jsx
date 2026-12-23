@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { isLite } from '../lib/liteMode.js';
 
 const COLORS = ['#e0262f', '#ffffff', '#ffc928', '#ff4f9a'];
 const COUNT = 60;
@@ -24,7 +25,9 @@ export default function Confetti() {
     const context = canvas.getContext('2d');
     const width = (canvas.width = window.innerWidth);
     const height = (canvas.height = window.innerHeight);
-    const pieces = Array.from({ length: COUNT }, (_, i) => createPiece(i, width, height));
+    const pieces = Array.from({ length: isLite() ? COUNT / 3 : COUNT }, (_, i) =>
+      createPiece(i, width, height)
+    );
     const startedAt = Date.now();
     let frame;
 

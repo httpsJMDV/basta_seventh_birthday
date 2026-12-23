@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import EndScreen from './components/EndScreen.jsx';
+import FinaleScreen from './components/FinaleScreen.jsx';
 import LockScreen from './components/LockScreen.jsx';
 import Slideshow from './components/Slideshow.jsx';
 import StartScreen from './components/StartScreen.jsx';
@@ -32,7 +33,10 @@ export default function App() {
 
   if (!show) return import.meta.env.DEV ? null : <LockScreen onOpen={setShow} />;
 
-  if (screen === 'show') return <Slideshow {...show} onEnd={() => setScreen('letter')} />;
+  if (screen === 'show') return <Slideshow {...show} onEnd={() => setScreen('finale')} />;
+  if (screen === 'finale') {
+    return <FinaleScreen {...show} onEnd={() => setScreen('letter')} />;
+  }
   if (screen === 'letter') {
     return <TalkScreen {...show} onEnd={() => setScreen('end')} />;
   }

@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { checkSpeed } from '../lib/liteMode.js';
 import * as music from '../lib/music.js';
 import Balloons from './Balloons.jsx';
 import Cake from './Cake.jsx';
@@ -10,6 +11,8 @@ import Tree from './Tree.jsx';
 import Kitten from './Kitten.jsx';
 
 export default function StartScreen({ content, loadMedia, onPlay }) {
+  useEffect(checkSpeed, []);
+
   // Get the song and the first picture ready before she taps Play.
   useEffect(() => {
     loadMedia(content.song)

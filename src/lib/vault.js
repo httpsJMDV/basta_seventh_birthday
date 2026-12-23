@@ -3,6 +3,7 @@
 const STORAGE_KEY = 'birthday-show-password';
 const IV_LENGTH = 12;
 const FILE_TYPES = {
+  mosaic: 'image/jpeg',
   photo: 'image/jpeg',
   video: 'video/mp4',
   song: 'audio/mpeg',
@@ -76,7 +77,7 @@ export async function openVault(text) {
   const ready = {};
   function loadMedia(path) {
     if (!ready[path]) {
-      const type = FILE_TYPES[path.match(/photo|video|song|voice/)[0]];
+      const type = FILE_TYPES[path.match(/mosaic|photo|video|song|voice/)[0]];
       ready[path] = download(path)
         .then((data) => decrypt(key, data))
         .then((data) => URL.createObjectURL(new Blob([data], { type })));

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import * as music from '../lib/music.js';
+import useShowPause from '../lib/useShowPause.js';
 import useWakeLock from '../lib/useWakeLock.js';
 import { say } from '../lib/voice.js';
 import Garland from './Garland.jsx';
@@ -18,7 +19,7 @@ export default function TalkScreen({ content, loadMedia, onEnd }) {
   const lines = [...content.letter, content.from];
   const [index, setIndex] = useState(0);
   const [isTalking, setIsTalking] = useState(false);
-  const [isPaused, setIsPaused] = useState(false);
+  const [isPaused, setIsPaused] = useShowPause();
   const line = lines[index];
   const isLast = index + 1 === lines.length;
 
@@ -73,17 +74,6 @@ export default function TalkScreen({ content, loadMedia, onEnd }) {
       setIsTalking(false);
     };
   }, [line, index, voice, isPaused, loadMedia, goNext]);
-
-  useEffect(() => {
-    if (isPaused) music.pause();
-    else music.start();
-  }, [isPaused]);
-
-  useEffect(() => {
-    const handleVisibility = () => document.hidden && setIsPaused(true);
-    document.addEventListener('visibilitychange', handleVisibility);
-    return () => document.removeEventListener('visibilitychange', handleVisibility);
-  }, []);
 
   return (
     <main className={`screen show green ${isPaused ? 'is-paused' : ''}`}>

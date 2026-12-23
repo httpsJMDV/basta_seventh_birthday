@@ -75,6 +75,10 @@ button:focus-visible {
 .pink {
   background-color: #f9c3d3;
 }
+.night {
+  background-color: #20224a;
+  color: #fff;
+}
 .gold {
   background-color: #f7c548;
 }
@@ -586,6 +590,67 @@ img.media {
   animation-play-state: paused !important;
 }
 
+/* The finale */
+.seven {
+  position: relative;
+  flex: none;
+}
+.tile {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 2px solid #fff;
+  border-radius: 9px;
+  background-size: 500% 500%;
+  transition:
+    transform 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s;
+}
+.finale .caption-text {
+  color: #ffd95a;
+  font-size: 30px;
+}
+.cake-button {
+  width: 78%;
+  max-width: 300px;
+  padding: 0;
+  background: none;
+  animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.cake-button .cake {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+}
+.cake .flame {
+  transition:
+    transform 0.25s ease-in,
+    opacity 0.25s;
+}
+.is-blown-out .flame {
+  opacity: 0;
+  transform: scale(0.1);
+  animation: none;
+}
+.smoke {
+  opacity: 0;
+}
+.is-blown-out .smoke {
+  animation: smoke 1.2s ease-out both;
+}
+@keyframes smoke {
+  from {
+    opacity: 0.8;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
 /* The kitten says the letter */
 .talk {
   position: relative;
@@ -687,6 +752,24 @@ input {
 .lock-message {
   min-height: 26px;
   margin-top: 14px;
+}
+
+/* A phone that struggles gets fewer decorations. See lib/liteMode.js. */
+.lite .flake:nth-of-type(n + 5) {
+  display: none;
+}
+.lite .bulb,
+.lite .star,
+.lite .flame,
+.lite img.media {
+  animation: none;
+}
+.lite .frame,
+.lite .player,
+.lite .bubble,
+.lite .card,
+.lite .wide {
+  box-shadow: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

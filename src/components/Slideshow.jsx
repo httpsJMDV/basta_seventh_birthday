@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import * as music from '../lib/music.js';
+import useElementSize from '../lib/useElementSize.js';
+import useShowPause from '../lib/useShowPause.js';
 import useWakeLock from '../lib/useWakeLock.js';
 import { playVideo, video } from '../lib/video.js';
 import Confetti from './Confetti.jsx';
@@ -39,23 +41,6 @@ function loadVideo(address) {
     video.src = address;
     video.load();
   });
-}
-
-/** Measures the space for photos, again whenever the screen size changes. */
-function useStageSize(stageRef) {
-  const [stage, setStage] = useState({ width: 0, height: 0 });
-
-  useLayoutEffect(() => {
-    function measure() {
-      const { clientWidth, clientHeight } = stageRef.current;
-      setStage({ width: clientWidth, height: clientHeight });
-    }
-    measure();
-    window.addEventListener('resize', measure);
-    return () => window.removeEventListener('resize', measure);
-  }, [stageRef]);
-
-  return stage;
 }
 
 /** The biggest picture of this shape that fits the stage. */
@@ -107,9 +92,9 @@ export default function Slideshow({ content, loadMedia, onEnd }) {
   const [direction, setDirection] = useState('forward');
   // The slide on screen comes last. During a transition, the old one is first.
   const [frames, setFrames] = useState([]);
-  const [isPaused, setIsPaused] = useState(false);
+  const [isPaused, setIsPaused] = useShowPause();
   const stageRef = useRef(null);
-  const stage = useStageSize(stageRef);
+  const stage = useElementSize(stageRef);
   const shown = frames[frames.length - 1];
 
   useWakeLock();
@@ -151,12 +136,13 @@ export default function Slideshow({ content, loadMedia, onEnd }) {
         if (isCurrent) skipTimer = setTimeout(goNext, 300);
       });
     if (next) loadMedia(next.video || next.photo).catch(() => {});
+    else loadMedia(content.mosaic).catch(() => {});
 
     return () => {
       isCurrent = false;
       clearTimeout(skipTimer);
     };
-  }, [index, slides, loadMedia, goNext]);
+  }, [index, slides, content, loadMedia, goNext]);
 
   // Remove the old slide once its transition is over.
   useEffect(() => {
@@ -187,21 +173,14 @@ export default function Slideshow({ content, loadMedia, onEnd }) {
     return () => clearTimeout(timer);
   }, [shown, index, isPaused, photoSeconds, goNext]);
 
-  useEffect(() => {
-    if (isPaused) music.pause();
-    else music.start();
-  }, [isPaused]);
-
-  // Leaving the page pauses the show, so the music does not keep playing.
-  useEffect(() => {
-    const handleVisibility = () => document.hidden && setIsPaused(true);
-    document.addEventListener('visibilitychange', handleVisibility);
-    return () => {
-      document.removeEventListener('visibilitychange', handleVisibility);
+  // Leaving the show stops the video.
+  useEffect(
+    () => () => {
       video.pause();
       music.setQuiet(false);
-    };
-  }, []);
+    },
+    []
+  );
 
   const color = COLORS[(shown ? shown.index : 0) % COLORS.length];
 
