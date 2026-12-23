@@ -85,6 +85,8 @@ button:focus-visible {
   text-align: center;
 }
 .wide {
+  background: #d3202a;
+  box-shadow: 0 8px 24px rgba(20, 16, 30, 0.28);
   width: 100%;
   min-height: 62px;
   margin-top: 18px;

@@ -44,7 +44,7 @@ export default function LockScreen({ onOpen }) {
   }
 
   return (
-    <main className="screen red">
+    <main className="screen green">
       <form className="center" onSubmit={handleSubmit}>
         <h1 className="lock-title">A little gift is inside</h1>
         <label htmlFor="password">Type or paste the password to open it</label>
