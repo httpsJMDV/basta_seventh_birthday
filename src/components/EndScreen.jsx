@@ -3,7 +3,7 @@ import * as music from '../lib/music.js';
 import Cake from './Cake.jsx';
 import Confetti from './Confetti.jsx';
 import Garland from './Garland.jsx';
-import Zuzu from './Zuzu.jsx';
+import Kitten from './Kitten.jsx';
 
 export default function EndScreen({ content, onReplay }) {
   useEffect(() => {
@@ -17,7 +17,7 @@ export default function EndScreen({ content, onReplay }) {
       <Garland />
       <div className="center">
         <div className="party">
-          <Zuzu size="medium" hat="party" />
+          <Kitten size="medium" hat="party" />
           <Cake />
         </div>
         <h2>Happy Birthday{content.name && `, ${content.name}`}!</h2>

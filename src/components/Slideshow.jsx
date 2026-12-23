@@ -3,7 +3,7 @@ import * as music from '../lib/music.js';
 import useWakeLock from '../lib/useWakeLock.js';
 import { playVideo, video } from '../lib/video.js';
 import Garland from './Garland.jsx';
-import Zuzu from './Zuzu.jsx';
+import Kitten from './Kitten.jsx';
 
 const COLORS = ['red', 'green', 'gold'];
 const FRAME_BORDER = 24; // both sides of the striped frame
@@ -162,7 +162,7 @@ export default function Slideshow({ content, loadMedia, onEnd }) {
                 <img className="media" src={shown.address} alt="" />
               )}
             </div>
-            <Zuzu size="small" hat={shown.index % 2 ? 'party' : 'santa'} />
+            <Kitten size="small" hat={shown.index % 2 ? 'party' : 'santa'} />
           </div>
         )}
       </div>
