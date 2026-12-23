@@ -53,7 +53,7 @@ button:focus-visible {
   bottom: 0;
   left: 0;
   overflow-y: auto;
-  transition: background-color 0.5s;
+  transition: background-color 0.8s;
 }
 .red {
   background-color: #d3202a;
@@ -114,11 +114,15 @@ button:focus-visible {
   height: 140px;
 }
 .kitten-small {
-  position: absolute;
-  right: -16px;
-  bottom: -14px;
   width: 84px;
   height: 108px;
+}
+.kitten-spot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 @keyframes dance {
   from {
@@ -294,6 +298,7 @@ button:focus-visible {
   overflow: hidden;
 }
 .stage {
+  position: relative;
   display: flex;
   flex: 1;
   align-items: center;
@@ -305,7 +310,7 @@ button:focus-visible {
   padding: 12px;
   border-radius: 22px;
   background: repeating-linear-gradient(125deg, #111 0, #111 11px, #fff 11px, #fff 22px);
-  animation: enter 0.5s ease-out;
+  box-shadow: 0 10px 28px rgba(20, 16, 30, 0.25);
 }
 .picture {
   overflow: hidden;
@@ -321,9 +326,138 @@ button:focus-visible {
 img.media {
   animation: zoom 7s ease-out both;
 }
-@keyframes enter {
+/* Transitions: the old and new slide move together. */
+.slide {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation-duration: 0.8s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
+}
+.is-leaving {
+  opacity: 0; /* where the animation ends */
+}
+.is-entering.glide.forward {
+  animation-name: glide-from-right;
+}
+.is-entering.glide.backward {
+  animation-name: glide-from-left;
+}
+.is-entering.zoom {
+  animation-name: zoom-in;
+}
+.is-entering.stack {
+  animation-name: rise-in;
+}
+/* The old slide leaves in the way that suits the new one. */
+.is-leaving.leave-glide.forward {
+  animation-name: glide-to-left;
+}
+.is-leaving.leave-glide.backward {
+  animation-name: glide-to-right;
+}
+.is-leaving.leave-zoom {
+  animation-name: zoom-out;
+}
+.is-leaving.leave-stack {
+  animation-name: sink-back;
+}
+@keyframes glide-from-right {
   from {
-    transform: scale(0.86) rotate(-3deg);
+    transform: translateX(105%) rotate(5deg);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes glide-from-left {
+  from {
+    transform: translateX(-105%) rotate(-5deg);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes glide-to-left {
+  from {
+    transform: none;
+    opacity: 1;
+  }
+  to {
+    transform: translateX(-105%) rotate(-5deg);
+    opacity: 1;
+  }
+}
+@keyframes glide-to-right {
+  from {
+    transform: none;
+    opacity: 1;
+  }
+  to {
+    transform: translateX(105%) rotate(5deg);
+    opacity: 1;
+  }
+}
+@keyframes zoom-in {
+  from {
+    transform: scale(0.78);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes zoom-out {
+  from {
+    transform: none;
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+}
+@keyframes rise-in {
+  from {
+    transform: translateY(125%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes sink-back {
+  from {
+    transform: none;
+    opacity: 1;
+  }
+  to {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+}
+.rise {
+  display: block;
+  animation: rise 0.6s 0.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.rise-second {
+  animation-delay: 0.3s;
+}
+.rise-third {
+  animation-delay: 0.45s;
+}
+.center {
+  animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes rise {
+  from {
+    transform: translateY(18px);
     opacity: 0;
   }
   to {
@@ -418,7 +552,11 @@ img.media {
   stroke-linejoin: round;
 }
 
-.is-paused * {
+/* Transitions still finish when paused, so a photo never stops halfway. */
+.is-paused .kitten,
+.is-paused .flake,
+.is-paused .bulb,
+.is-paused img.media {
   animation-play-state: paused !important;
 }
 

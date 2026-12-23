@@ -9,6 +9,9 @@ import PlayerBar from './PlayerBar.jsx';
 import Sky from './Sky.jsx';
 
 const COLORS = ['red', 'cream', 'green', 'pink', 'gold'];
+const TRANSITIONS = ['glide', 'zoom', 'stack'];
+const TRANSITION_TIME = 900;
+const KITTEN_OFFSET = { x: 56, y: 82 }; // from the corner of the frame
 const FRAME_BORDER = 24; // both sides of the striped frame
 const EXTRA_WORD_TIME = 1500; // big words stay a little longer
 
@@ -33,25 +36,56 @@ function loadVideo(address) {
   });
 }
 
-/** Makes the frame as big as the space allows. */
-function useFrameSize(stageRef, shape) {
-  const [size, setSize] = useState({ width: 0, height: 0 });
+/** Measures the space for photos, again whenever the screen size changes. */
+function useStageSize(stageRef) {
+  const [stage, setStage] = useState({ width: 0, height: 0 });
 
   useLayoutEffect(() => {
     function measure() {
       const { clientWidth, clientHeight } = stageRef.current;
-      const width = Math.min(
-        clientWidth - 40 - FRAME_BORDER,
-        (clientHeight - 16 - FRAME_BORDER) * shape
-      );
-      setSize({ width: Math.floor(width), height: Math.floor(width / shape) });
+      setStage({ width: clientWidth, height: clientHeight });
     }
     measure();
     window.addEventListener('resize', measure);
     return () => window.removeEventListener('resize', measure);
-  }, [stageRef, shape]);
+  }, [stageRef]);
 
-  return size;
+  return stage;
+}
+
+/** The biggest picture of this shape that fits the stage. */
+function fitPicture(stage, shape) {
+  const maxWidth = stage.width - 40 - FRAME_BORDER;
+  const maxHeight = stage.height - 16 - FRAME_BORDER;
+  const width = Math.max(Math.min(maxWidth, maxHeight * shape), 0);
+  return { width: Math.floor(width), height: Math.floor(width / shape) };
+}
+
+function Frame({ frame, stage, direction }) {
+  const { slide, address, shape, style, isLeaving } = frame;
+  return (
+    <div
+      className={`slide ${direction} ${isLeaving ? `is-leaving leave-${style}` : `is-entering ${style}`}`}
+    >
+      <div className="frame">
+        <div className="picture" style={fitPicture(stage, shape)}>
+          {slide.video ? <VideoBox /> : <img className="media" src={address} alt="" />}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Caption({ slide }) {
+  return (
+    <>
+      <p className="caption-text">
+        <span className="rise">{slide.text}</span>{' '}
+        {slide.word && <strong className="rise rise-second">{slide.word}</strong>}
+      </p>
+      {slide.meaning && <p className="rise rise-third">{slide.meaning}</p>}
+    </>
+  );
 }
 
 function VideoBox() {
@@ -65,17 +99,26 @@ function VideoBox() {
 export default function Slideshow({ content, loadMedia, onEnd }) {
   const { slides, photoSeconds } = content;
   const [index, setIndex] = useState(0);
-  const [shown, setShown] = useState(null); // the slide on screen, once it has loaded
+  const [direction, setDirection] = useState('forward');
+  // The slide on screen comes last. During a transition, the old one is first.
+  const [frames, setFrames] = useState([]);
   const [isPaused, setIsPaused] = useState(false);
   const stageRef = useRef(null);
-  const size = useFrameSize(stageRef, shown ? shown.shape : 3 / 4);
+  const stage = useStageSize(stageRef);
+  const shown = frames[frames.length - 1];
 
   useWakeLock();
 
   const goNext = useCallback(() => {
+    setDirection('forward');
     if (index + 1 < slides.length) setIndex(index + 1);
     else onEnd();
   }, [index, slides, onEnd]);
+
+  function goBack() {
+    setDirection('backward');
+    setIndex(Math.max(index - 1, 0));
+  }
 
   // Load the slide, then get the next one ready.
   useEffect(() => {
@@ -84,11 +127,21 @@ export default function Slideshow({ content, loadMedia, onEnd }) {
     let isCurrent = true;
     let skipTimer;
 
+    const style = TRANSITIONS[index % TRANSITIONS.length];
+
+    function showFrame(frame) {
+      setFrames((current) => {
+        const last = current[current.length - 1];
+        const hasOld = last && last.index !== index;
+        return hasOld ? [{ ...last, style, isLeaving: true }, frame] : [frame];
+      });
+    }
+
     video.pause();
     music.setQuiet(false);
     loadMedia(slide.video || slide.photo)
       .then((address) => isCurrent && (slide.video ? loadVideo(address) : loadPhoto(address)))
-      .then((media) => isCurrent && setShown({ ...media, slide, index }))
+      .then((media) => isCurrent && showFrame({ ...media, slide, index, style }))
       .catch(() => {
         if (isCurrent) skipTimer = setTimeout(goNext, 300);
       });
@@ -99,6 +152,16 @@ export default function Slideshow({ content, loadMedia, onEnd }) {
       clearTimeout(skipTimer);
     };
   }, [index, slides, loadMedia, goNext]);
+
+  // Remove the old slide once its transition is over.
+  useEffect(() => {
+    if (frames.length < 2) return undefined;
+    const timer = setTimeout(
+      () => setFrames((current) => current.filter((frame) => !frame.isLeaving)),
+      TRANSITION_TIME
+    );
+    return () => clearTimeout(timer);
+  }, [frames]);
 
   // Run the slide on screen: a timer for photos, the video itself for videos.
   useEffect(() => {
@@ -137,41 +200,37 @@ export default function Slideshow({ content, loadMedia, onEnd }) {
 
   const color = COLORS[(shown ? shown.index : 0) % COLORS.length];
 
+  const picture = fitPicture(stage, shown ? shown.shape : 3 / 4);
+  const kittenX = picture.width / 2 + FRAME_BORDER / 2 - KITTEN_OFFSET.x - 12;
+  const kittenY = picture.height / 2 + FRAME_BORDER / 2 - KITTEN_OFFSET.y - 12;
+
   return (
     <main className={`screen show ${color} ${isPaused ? 'is-paused' : ''}`}>
       <Sky />
       <Garland />
 
       <div ref={stageRef} className="stage">
+        {frames.map((frame) => (
+          <Frame key={frame.index} frame={frame} stage={stage} direction={direction} />
+        ))}
         {shown && (
-          <div key={shown.index} className="frame">
-            <div className="picture" style={size}>
-              {shown.slide.video ? (
-                <VideoBox />
-              ) : (
-                <img className="media" src={shown.address} alt="" />
-              )}
-            </div>
+          <div
+            className="kitten-spot"
+            style={{ transform: `translate(${kittenX}px, ${kittenY}px)` }}
+          >
             <Kitten size="small" hat={shown.index % 2 ? 'party' : 'santa'} />
           </div>
         )}
       </div>
 
       <div className="caption" aria-live="polite">
-        {shown && (
-          <>
-            <p className="caption-text">
-              {shown.slide.text} {shown.slide.word && <strong>{shown.slide.word}</strong>}
-            </p>
-            {shown.slide.meaning && <p>{shown.slide.meaning}</p>}
-          </>
-        )}
+        {shown && <Caption key={shown.index} slide={shown.slide} />}
       </div>
 
       <PlayerBar
         progress={(index + 1) / slides.length}
         isPaused={isPaused}
-        onBack={() => setIndex(Math.max(index - 1, 0))}
+        onBack={goBack}
         onToggle={() => setIsPaused(!isPaused)}
         onNext={goNext}
       />
