@@ -2,6 +2,7 @@
 // Everything is unlocked on the phone itself, with AES-256-GCM.
 const STORAGE_KEY = 'birthday-show-password';
 const IV_LENGTH = 12;
+const FILE_TYPES = { photo: 'image/jpeg', video: 'video/mp4', song: 'audio/mpeg' };
 
 function download(path, type = 'arraybuffer') {
   return new Promise((resolve, reject) => {
@@ -70,7 +71,7 @@ export async function openVault(text) {
   const ready = {};
   function loadMedia(path) {
     if (!ready[path]) {
-      const type = path.includes('video') ? 'video/mp4' : 'image/jpeg';
+      const type = FILE_TYPES[path.match(/photo|video|song/)[0]];
       ready[path] = download(path)
         .then((data) => decrypt(key, data))
         .then((data) => URL.createObjectURL(new Blob([data], { type })));

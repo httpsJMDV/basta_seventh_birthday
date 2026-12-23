@@ -1,12 +1,16 @@
 import { useEffect } from 'react';
+import * as music from '../lib/music.js';
 import Cake from './Cake.jsx';
 import Garland from './Garland.jsx';
 import Parol from './Parol.jsx';
 import Kitten from './Kitten.jsx';
 
 export default function StartScreen({ content, loadMedia, onPlay }) {
-  // Get the first picture ready while she looks at Kitten.
+  // Get the song and the first picture ready before she taps Play.
   useEffect(() => {
+    loadMedia(content.song)
+      .then(music.setSong)
+      .catch(() => {});
     const [first] = content.slides;
     loadMedia(first.video || first.photo).catch(() => {});
   }, [content, loadMedia]);

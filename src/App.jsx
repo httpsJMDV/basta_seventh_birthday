@@ -22,7 +22,7 @@ export default function App() {
 
   function play() {
     // Phones only allow sound that starts from a tap, so both start here.
-    music.start();
+    music.restart();
     prepareVideo();
     setScreen('show');
   }
