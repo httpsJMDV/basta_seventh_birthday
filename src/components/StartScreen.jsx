@@ -4,6 +4,7 @@ import Balloons from './Balloons.jsx';
 import Cake from './Cake.jsx';
 import Garland from './Garland.jsx';
 import Parol from './Parol.jsx';
+import Presents from './Presents.jsx';
 import Sky from './Sky.jsx';
 import Tree from './Tree.jsx';
 import Kitten from './Kitten.jsx';
@@ -29,6 +30,7 @@ export default function StartScreen({ content, loadMedia, onPlay }) {
         <p className="greeting">and Merry Christmas!</p>
         <div className="party">
           <Tree size="big" />
+          <Presents />
           <Kitten size="big" />
           <div className="cake-spot">
             <Balloons />

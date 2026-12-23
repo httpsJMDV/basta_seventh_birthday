@@ -5,9 +5,8 @@ import { playVideo, video } from '../lib/video.js';
 import Confetti from './Confetti.jsx';
 import Garland from './Garland.jsx';
 import Kitten from './Kitten.jsx';
-import Presents from './Presents.jsx';
+import PlayerBar from './PlayerBar.jsx';
 import Sky from './Sky.jsx';
-import Tree from './Tree.jsx';
 
 const COLORS = ['red', 'cream', 'green', 'pink', 'gold'];
 const FRAME_BORDER = 24; // both sides of the striped frame
@@ -61,16 +60,6 @@ function VideoBox() {
     boxRef.current.appendChild(video);
   }, []);
   return <div ref={boxRef} className="media" />;
-}
-
-function ControlButton({ label, icon, onClick }) {
-  return (
-    <button type="button" aria-label={label} onClick={onClick}>
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d={icon} />
-      </svg>
-    </button>
-  );
 }
 
 export default function Slideshow({ content, loadMedia, onEnd }) {
@@ -151,10 +140,6 @@ export default function Slideshow({ content, loadMedia, onEnd }) {
   return (
     <main className={`screen show ${color} ${isPaused ? 'is-paused' : ''}`}>
       <Sky />
-      <div className="progress">
-        <div style={{ width: `${((index + 1) / slides.length) * 100}%` }} />
-      </div>
-
       <Garland />
 
       <div ref={stageRef} className="stage">
@@ -183,21 +168,13 @@ export default function Slideshow({ content, loadMedia, onEnd }) {
         )}
       </div>
 
-      <div className="controls">
-        <Tree size="small" />
-        <ControlButton
-          label="Back"
-          icon="M18 4v16L8 12zM5 4h3v16H5z"
-          onClick={() => setIndex(Math.max(index - 1, 0))}
-        />
-        <ControlButton
-          label={isPaused ? 'Play' : 'Pause'}
-          icon={isPaused ? 'M6 3v18l15-9z' : 'M5 4h5v16H5zM14 4h5v16h-5z'}
-          onClick={() => setIsPaused(!isPaused)}
-        />
-        <ControlButton label="Next" icon="M6 4v16l10-8zM16 4h3v16h-3z" onClick={goNext} />
-        <Presents />
-      </div>
+      <PlayerBar
+        progress={(index + 1) / slides.length}
+        isPaused={isPaused}
+        onBack={() => setIndex(Math.max(index - 1, 0))}
+        onToggle={() => setIsPaused(!isPaused)}
+        onNext={goNext}
+      />
       <Confetti />
     </main>
   );

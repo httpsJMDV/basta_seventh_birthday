@@ -36,8 +36,12 @@ button {
   font: inherit;
   cursor: pointer;
 }
+/* Shows a ring for keyboard users only, not after a tap. */
 button:focus {
-  outline: 3px solid #fff;
+  outline: none;
+}
+button:focus-visible {
+  outline: 3px solid #5fa8ff;
   outline-offset: 2px;
 }
 
@@ -176,6 +180,7 @@ button:focus {
   font-weight: 800;
 }
 .party {
+  position: relative;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -256,15 +261,12 @@ button:focus {
   height: 135px;
   margin-right: -26px;
 }
-.tree-small {
-  width: 46px;
-  height: 62px;
-}
 .presents {
-  display: block;
-  flex: none;
-  width: 50px;
-  height: 42px;
+  position: absolute;
+  bottom: 0;
+  left: 14px;
+  width: 58px;
+  height: 48px;
 }
 .party .kitten,
 .cake {
@@ -288,16 +290,6 @@ button:focus {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-}
-.progress {
-  flex: none;
-  height: 8px;
-  background: #fff;
-}
-.progress div {
-  height: 100%;
-  background: #111;
-  transition: width 0.4s;
 }
 .stage {
   display: flex;
@@ -364,27 +356,66 @@ img.media {
   font-size: 42px;
   line-height: 1;
 }
-.controls {
-  display: flex;
+.player {
   position: relative;
   flex: none;
-  align-items: flex-end;
-  justify-content: center;
-  padding: 2px 0 12px;
+  width: 264px;
+  margin: 2px auto 14px;
+  padding: 12px 20px 8px;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(20, 16, 30, 0.22);
 }
-.controls button {
-  width: 54px;
-  height: 54px;
-  margin: 0 7px;
-  padding: 14px;
-  border-radius: 27px;
+.player-track {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #e9e6ee;
 }
-.controls button svg {
+.player-track div {
+  height: 100%;
+  border-radius: 2px;
+  background: #d3202a;
+  transition: width 0.4s;
+}
+.player-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+.player-button {
+  width: 52px;
+  height: 52px;
+  padding: 12px;
+  border-radius: 50%;
+  background: transparent;
+  color: #2b2a33;
+  transition:
+    transform 0.15s,
+    background-color 0.15s;
+}
+.player-button:active {
+  background: #f1eef5;
+  transform: scale(0.93);
+}
+.player-main,
+.player-main:active {
+  width: 56px;
+  height: 56px;
+  background: #d3202a;
+  color: #fff;
+}
+.player-button svg {
   display: block;
-  width: 26px;
-  height: 26px;
-  fill: #fff;
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
+
 .is-paused * {
   animation-play-state: paused !important;
 }
